@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoEducate — Learn. Develop. Achieve.</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#101c35;--navy2:#243c64;--gold:#e7b943;--ink:#182238;--muted:#68758b;--line:#e6eaf0;--bg:#f5f7fb;--green:#16845b;--red:#bd4545}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.top{background:var(--navy);color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}.mark{width:38px;height:38px;border-radius:11px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:20px}
+.brand small{display:block;color:#c6cfdd;font-weight:500;font-size:11px;letter-spacing:1.5px}.top nav{display:flex;gap:7px;flex-wrap:wrap}.top button,.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:700}
+.top button{background:transparent;color:white}.top button:hover{background:#ffffff18}main{max-width:1120px;margin:auto;padding:34px 20px 70px}
+.hero{background:linear-gradient(115deg,var(--navy),var(--navy2));color:white;border-radius:18px;padding:40px;display:grid;grid-template-columns:1.4fr .6fr;gap:25px;align-items:center;box-shadow:0 12px 35px #14213b18}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:12px 0}.hero p{color:#d5deeb;max-width:570px}
+.hero-art{border:1px solid #ffffff2b;border-radius:16px;padding:24px;text-align:center;background:#ffffff0b}.hero-art strong{font-size:54px;color:var(--gold);display:block}.hero-art span{color:#d5deeb;font-size:13px}
+.actions,.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.section-head{display:flex;justify-content:space-between;align-items:end;margin:32px 0 14px;gap:15px;flex-wrap:wrap}.section-head h2{margin:0;font-size:22px}.muted,.small{color:var(--muted)}.small{font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.tile,.panel,.course{background:white;border:1px solid var(--line);border-radius:14px;padding:20px}.tile b{display:block;margin:8px 0 4px}.symbol{width:36px;height:36px;border-radius:10px;background:#fff5d9;color:#77570b;display:grid;place-items:center;font-weight:900}
+.notice{margin:16px 0;padding:12px 15px;background:#fff8e7;border:1px solid #f0dfb3;border-radius:10px;color:#6f5616;font-size:13px}
+.tab{background:white;border:1px solid var(--line);border-radius:9px;padding:9px 13px;color:var(--ink);font-weight:650}.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.panel{margin-top:14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700;color:#45516a}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #d9dfe8;border-radius:8px;background:white;color:var(--ink)}.field textarea{min-height:90px;resize:vertical}
+.btn{background:var(--navy);color:white}.btn.gold{background:var(--gold);color:var(--navy)}.btn.ghost{background:#eef1f6;color:var(--navy)}.btn.danger{background:#fff0f0;color:var(--red)}
+.course{display:flex;flex-direction:column;gap:8px}.course h3{margin:0}.pill{font-size:11px;font-weight:800;letter-spacing:.5px;background:#eef2f8;color:#44536d;padding:4px 8px;border-radius:20px;display:inline-block;width:max-content}
+.empty{padding:25px;text-align:center;border:1px dashed #cbd3df;border-radius:12px;color:var(--muted)}.hidden{display:none!important}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.item{border:1px solid var(--line);border-radius:10px;padding:13px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:12px 18px;border-radius:10px;box-shadow:0 8px 25px #0002;z-index:10;max-width:90%;text-align:center}
+a{color:#254a7a}@media(max-width:760px){.hero{grid-template-columns:1fr;padding:27px}.hero-art{display:none}.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.section-head{align-items:start;flex-direction:column}main{padding:22px 14px 55px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="mark">R</div><div>RoEducate<small>LEARN. DEVELOP. ACHIEVE.</small></div></div>
+ <nav>
+  <button onclick="scrollToId('home')">Home</button><button onclick="scrollToId('coursesSection')">Courses</button><button onclick="scrollToId('schoolsSection')">Our Schools</button><button onclick="scrollToId('helpSection')">Help</button>
+  <button id="accountBtn" onclick="showAuth('login')">Sign in / Register</button><button id="dashBtn" class="hidden" onclick="openDashboard()">Dashboard</button><button id="logoutBtn" class="hidden" onclick="logout()">Sign out</button>
+ </nav>
+</header>
+<main>
+<section id="home">
+ <div class="hero"><div><div class="eyebrow">Education • Training • Progress</div><h1>Build skills.<br>Unlock your potential.</h1><p>A central place for learners, educators and schools to discover training, apply for courses and follow their progress.</p><div class="actions"><button class="btn gold" onclick="showAuth('register')">Create an account</button><button class="btn" style="background:white;color:var(--navy)" onclick="scrollToId('coursesSection')">Explore courses</button></div></div><div class="hero-art"><strong>R</strong><span>LEARN · DEVELOP · ACHIEVE</span></div></div>
+ <div class="section-head"><div><div class="eyebrow">One platform, multiple roles</div><h2>Learning community</h2></div></div>
+ <div class="grid"><div class="tile"><div class="symbol">S</div><b>Students</b><span class="muted">Discover courses, apply and track progress.</span></div><div class="tile"><div class="symbol">E</div><b>Educators</b><span class="muted">Support learners and record course outcomes.</span></div><div class="tile"><div class="symbol">＋</div><b>Schools</b><span class="muted">Apply to join and coordinate your learning community.</span></div></div>
+</section>
+<section id="authPanel" class="panel hidden">
+ <div class="row"><div><div class="eyebrow">Your RoEducate account</div><h2 id="authTitle">Sign in</h2></div><button class="btn ghost" onclick="hideAuth()">Close</button></div>
+ <div class="notice">Register with a username, Discord username and password. You do not need to provide an email address. New public accounts are always created as students.</div>
+ <form id="authForm" onsubmit="submitAuth(event)">
+  <div class="formgrid">
+   <div class="field full"><label for="authUser">Username</label><input id="authUser" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" required placeholder="3–24 letters, numbers or underscores"></div>
+   <div class="field full" id="discordField"><label for="discordUser">Discord username</label><input id="discordUser" maxlength="50" autocomplete="off" placeholder="Your Discord username"></div>
+   <div class="field"><label for="authPass">Password</label><input id="authPass" type="password" autocomplete="current-password" minlength="16" required placeholder="At least 16 characters"></div>
+   <div class="field hidden" id="confirmField"><label for="confirmPass">Confirm password</label><input id="confirmPass" type="password" autocomplete="new-password" minlength="16" placeholder="Enter it again"></div>
+   <div class="field full"><button class="btn gold" id="authSubmit" type="submit">Sign in</button><button class="btn ghost" type="button" id="authSwitch" onclick="toggleAuth()">Need an account? Register</button></div>
+  </div>
+ </form><p class="small" id="authMessage" aria-live="polite"></p>
+</section>
+<section id="dashboard" class="hidden">
+ <div class="section-head"><div><div class="eyebrow">Your workspace</div><h2 id="welcome">Dashboard</h2><div class="muted" id="roleText"></div></div><button class="btn ghost" onclick="logout()">Sign out</button></div>
+ <div class="tabs" id="tabs"></div><div id="dashContent"></div>
+</section>
+<section id="coursesSection">
+ <div class="section-head"><div><div class="eyebrow">Course catalogue</div><h2>Explore courses</h2><div class="muted">Courses published by RoEducate administrators.</div></div></div>
+ <div id="publicCourses" class="grid"><div class="empty">Loading courses…</div></div>
+</section>
+<section id="schoolsSection">
+ <div class="section-head"><div><div class="eyebrow">Our network</div><h2>Our Schools</h2><div class="muted">Only approved schools are shown.</div></div></div>
+ <div id="publicSchools" class="grid"><div class="empty">Loading approved schools…</div></div>
+</section>
+<section id="helpSection" class="panel"><div class="eyebrow">Support</div><h2>Need help?</h2><p class="muted">Join the RoEducate Discord for assistance.</p><a class="btn" style="display:inline-block;text-decoration:none" href="https://discord.gg/H5v99DUqj" target="_blank" rel="noopener">Join RoEducate Discord</a><p>For further assistance, message <b>fxrtblox</b>.</p></section>
+</main>
+<div class="footer">RoEducate · Learn. Develop. Achieve. · © 2026</div><div id="toast" class="toast hidden"></div>
+<script>
+const SUPABASE_URL="https://wpknmlqumrtdtgprjdgu.supabase.co";
+const SUPABASE_KEY="sb_publishable_nXZRhJ1bN1oRYwU9wRyx7Q_hrh-vyZ3";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+let mode="login",currentUser=null,profile=null,activeTab="overview";
+const $=id=>document.getElementById(id);
+function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3500)}
+function scrollToId(id){$(id).scrollIntoView({behavior:"smooth",block:"start"})}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function usernameEmail(username){return username.trim().toLowerCase()+"@accounts.roeducate.invalid"}
+function showAuth(next="login"){mode=next;$("authPanel").classList.remove("hidden");$("authTitle").textContent=mode==="register"?"Create your account":"Sign in";$("authSubmit").textContent=mode==="register"?"Create account":"Sign in";$("authSwitch").textContent=mode==="register"?"Already have an account? Sign in":"Need an account? Register";$("discordField").classList.toggle("hidden",mode!=="register");$("confirmField").classList.toggle("hidden",mode!=="register");$("authPass").autocomplete=mode==="register"?"new-password":"current-password";$("authPass").placeholder=mode==="register"?"At least 16 characters":"Enter your password";$("authMessage").textContent="";scrollToId("authPanel")}
+function hideAuth(){$("authPanel").classList.add("hidden")}
+function toggleAuth(){showAuth(mode==="register"?"login":"register")}
+async function submitAuth(event){
+ event.preventDefault();$("authSubmit").disabled=true;$("authMessage").textContent="Please wait…";
+ const username=$("authUser").value.trim(),password=$("authPass").value;
+ try{
+  if(!/^[A-Za-z0-9_]{3,24}$/.test(username))throw new Error("Username must be 3–24 letters, numbers or underscores.");
+  if(password.length<16)throw new Error("Use a password with at least 16 characters.");
+  if(mode==="register"){
+   const discord=$("discordUser").value.trim(),confirm=$("confirmPass").value;
+   if(!discord)throw new Error("Enter your Discord username.");
+   if(password!==confirm)throw new Error("Your passwords do not match.");
+   const {data,error}=await db.auth.signUp({email:usernameEmail(username),password,options:{data:{username,discord_username:discord,role:"student"}}});
+   if(error)throw error;
+   if(data.session)await db.auth.signOut();
+   $("authMessage").textContent="Account registration submitted. Please sign in with your username and password.";
+   $("authMessage").style.color="var(--green)";mode="login";$("authTitle").textContent="Account created — sign in";$("authSubmit").textContent="Sign in";$("authSwitch").textContent="Need an account? Register";$("discordField").classList.add("hidden");$("confirmField").classList.add("hidden");$("authPass").value="";$("confirmPass").value="";
+  }else{
+   const {data,error}=await db.auth.signInWithPassword({email:usernameEmail(username),password});
+   if(error)throw error;
+   currentUser=data.user;await loadProfile();
+   if(!profile)throw new Error("Your account profile is missing. Please contact RoEducate support.");
+   hideAuth();await renderDashboard();toast("Signed in successfully.");scrollToId("dashboard");
+  }
+ }catch(error){$("authMessage").textContent=error.message||"Something went wrong."; $("authMessage").style.color="var(--red)"}finally{$("authSubmit").disabled=false}
+}
+async function loadProfile(){
+ if(!currentUser)return;
+ const {data,error}=await db.from("profiles").select("id,username,discord_username,role").eq("id",currentUser.id).maybeSingle();
+ if(error)throw error;profile=data;
+}
+async function refreshSession(){
+ const {data,error}=await db.auth.getSession();if(error)throw error;
+ currentUser=data.session?.user||null;profile=null;
+ if(currentUser)await loadProfile();
+ updateHeader();
+}
+function updateHeader(){$("accountBtn").classList.toggle("hidden",!!currentUser);$("dashBtn").classList.toggle("hidden",!currentUser);$("logoutBtn").classList.toggle("hidden",!currentUser)}
+async function logout(){await db.auth.signOut();currentUser=null;profile=null;updateHeader();$("dashboard").classList.add("hidden");toast("You have signed out.")}
+function roleName(){return profile?.role||"student"}
+async function openDashboard(){if(!currentUser){showAuth();return}await renderDashboard();scrollToId("dashboard")}
+async function renderDashboard(){
+ $("dashboard").classList.remove("hidden");$("welcome").textContent="Welcome, "+(profile?.username||"learner");$("roleText").textContent=(roleName().replaceAll("_"," "))+" workspace";
+ let role=roleName(),tabs=role==="admin"?["overview","courses","applications","schools","administrator management"]:role==="educator"?["overview","students"]:role==="school"||role==="school_representative"?["overview","school application","students"]:["overview","courses","my applications","school application"];
+ $("tabs").innerHTML=tabs.map(t=>`<button class="tab ${activeTab===t?"active":""}" onclick="openTab('${t}')">${t.replace(/^./,x=>x.toUpperCase())}</button>`).join("");
+ if(!tabs.includes(activeTab))activeTab="overview";await openTab(activeTab);
+}
+async function openTab(tab){
+ activeTab=tab;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.textContent.toLowerCase()===tab));
+ const c=$("dashContent");c.innerHTML='<div class="empty">Loading…</div>';
+ try{
+  if(tab==="overview"){c.innerHTML=`<div class="panel"><h3>Account overview</h3><p><b>Username:</b> ${esc(profile?.username)}</p><p><b>Discord:</b> ${esc(profile?.discord_username||"Not supplied")}</p><p><b>Account type:</b> ${esc(roleName())}</p></div>`}
+  else if(tab==="courses")await renderCourses(c,roleName()==="admin");
+  else if(tab==="my applications")await renderMyApplications(c);
+  else if(tab==="applications")await renderAdminApplications(c);
+  else if(tab==="schools")await renderAdminSchools(c);
+  else if(tab==="school application")c.innerHTML='<div class="panel"><h3>School applications</h3><p>School application submission is not enabled until the secure school-application database policies are configured.</p></div>';
+  else if(tab==="students")c.innerHTML='<div class="panel"><h3>Student records</h3><p>Student search is not enabled until educator/school access permissions are configured.</p></div>';
+  else if(tab==="administrator management")await renderAdminManagement(c);
+ }catch(e){c.innerHTML=`<div class="empty">Could not load this section: ${esc(e.message)}</div>`}
+}
+async function renderCourses(target,isAdmin){
+ let q=db.from("courses").select("id,title,description,status").order("title");
+ if(!isAdmin)q=q.eq("status","published");
+ const {data,error}=await q;if(error)throw error;
+ let html=isAdmin?`<div class="panel"><h3>Create a course</h3><p>Course creation is not enabled until the secure admin course-management function and material storage are configured.</p></div>`:"";
+ html+=data?.length?`<div class="grid">${data.map(x=>`<article class="course"><span class="pill">${esc(x.status)}</span><h3>${esc(x.title)}</h3><p class="muted">${esc(x.description||"No description yet.")}</p>${!isAdmin&&roleName()==="student"?`<button class="btn gold" onclick="applyCourse('${esc(x.id)}')">Apply for course</button>`:""}</article>`).join("")}</div>`:'<div class="empty">No published courses yet.</div>';
+ target.innerHTML=html;
+}
+async function applyCourse(courseId){
+ if(!currentUser||roleName()!=="student"){toast("Sign in with a student account to apply.");return}
+ const {data:old,error:check}=await db.from("course_applications").select("id").eq("student_id",currentUser.id).eq("course_id",courseId).maybeSingle();
+ if(check){toast(check.message);return}if(old){toast("You have already applied for this course.");return}
+ const {error}=await db.from("course_applications").insert({student_id:currentUser.id,course_id:courseId,status:"pending"});
+ if(error){toast(error.message);return}toast("Course application submitted.");
+}
+async function renderMyApplications(target){
+ const {data,error}=await db.from("course_applications").select("id,course_id,status,created_at").eq("student_id",currentUser.id).order("created_at",{ascending:false});
+ if(error)throw error;if(!data?.length){target.innerHTML='<div class="empty">You have not applied for any courses yet.</div>';return}
+ const ids=[...new Set(data.map(x=>x.course_id))],{data:courses,error:e}=await db.from("courses").select("id,title").in("id",ids);if(e)throw e;
+ const names=Object.fromEntries((courses||[]).map(x=>[x.id,x.title]));
+ target.innerHTML=data.map(x=>`<div class="item"><span><b>${esc(names[x.course_id]||"Course")}</b><br><span class="small">${new Date(x.created_at).toLocaleDateString()}</span></span><span class="pill">${esc(x.status)}</span></div>`).join("");
+}
+async function renderAdminApplications(target){
+ target.innerHTML='<div class="panel"><h3>Course applications</h3><p>Administrative review actions will be enabled after the secure admin review policies are configured in Supabase.</p></div>';
+}
+async function renderAdminSchools(target){
+ target.innerHTML='<div class="panel"><h3>School applications</h3><p>School approval tools will be enabled after secure school application policies are configured.</p></div>';
+}
+async function renderAdminManagement(target){
+ target.innerHTML=`<div class="panel"><h3>Administrator management</h3><div class="notice">These controls must call trusted server-side functions. They cannot safely create or deactivate accounts using browser-only code.</div><p>Once the three Supabase Edge Functions are deployed, this area will let you create administrator accounts, view administrator status and deactivate/reactivate accounts.</p><div class="field"><label>New administrator username</label><input id="newAdminUsername" minlength="3" maxlength="24" placeholder="Username"></div><div class="field"><label>Temporary password (16+ characters)</label><input id="newAdminPassword" type="password" minlength="16" placeholder="Set a strong temporary password"></div><div class="field"><label>Discord username</label><input id="newAdminDiscord" placeholder="Discord username"></div><button class="btn gold" style="margin-top:12px" onclick="createAdmin()">Create administrator</button><hr><button class="btn ghost" onclick="loadAdminList()">Refresh administrator list</button><div id="adminList" style="margin-top:14px"></div></div>`;
+}
+async function callAdminFunction(name,body){
+ const {data,error}=await db.functions.invoke(name,{body});
+ if(error)throw error;if(data?.error)throw new Error(data.error);return data;
+}
+async function createAdmin(){
+ try{
+  const username=$("newAdminUsername").value.trim(),password=$("newAdminPassword").value,discord=$("newAdminDiscord").value.trim();
+  if(!/^[A-Za-z0-9_]{3,24}$/.test(username))throw new Error("Username must be 3–24 letters, numbers or underscores.");
+  if(password.length<16)throw new Error("Use a password of at least 16 characters.");
+  if(!discord)throw new Error("Enter the Discord username.");
+  await callAdminFunction("admin-create-user",{username,password,discord_username:discord});
+  toast("Administrator account created.");$("newAdminPassword").value="";await loadAdminList();
+ }catch(e){toast("Admin setup unavailable: "+e.message)}
+}
+async function loadAdminList(){
+ const box=$("adminList");if(!box)return;box.innerHTML='<div class="empty">Loading administrator accounts…</div>';
+ try{
+  const result=await callAdminFunction("admin-list-users",{});
+  const users=result.users||[];
+  box.innerHTML=users.length?users.map(u=>`<div class="item"><span><b>${esc(u.username)}</b><br><span class="small">${esc(u.discord_username||"")} · ${u.active?"Active":"Deactivated"}</span></span><button class="btn ${u.active?"danger":"ghost"}" onclick="setAdminActive('${esc(u.id)}',${!u.active})">${u.active?"Deactivate":"Reactivate"}</button></div>`).join(""):'<div class="empty">No additional administrator accounts.</div>';
+ }catch(e){box.innerHTML=`<div class="empty">The secure admin-list function is not deployed yet. ${esc(e.message)}</div>`}
+}
+async function setAdminActive(userId,active){
+ try{await callAdminFunction("admin-set-user-active",{user_id:userId,active});toast(active?"Administrator reactivated.":"Administrator deactivated.");await loadAdminList()}
+ catch(e){toast("Could not change account status: "+e.message)}
+}
+async function loadPublicData(){
+ const [courses,schools]=await Promise.all([
+  db.from("courses").select("id,title,description,status").eq("status","published").order("title"),
+  db.from("schools").select("id,name,status").eq("status","approved").order("name")
+ ]);
+ $("publicCourses").innerHTML=courses.error?'<div class="empty">Courses are temporarily unavailable.</div>':courses.data?.length?courses.data.map(x=>`<article class="course"><span class="pill">PUBLISHED COURSE</span><h3>${esc(x.title)}</h3><p class="muted">${esc(x.description||"No description yet.")}</p></article>`).join(""):'<div class="empty">No courses have been published yet.</div>';
+ $("publicSchools").innerHTML=schools.error?'<div class="empty">Schools are temporarily unavailable.</div>':schools.data?.length?schools.data.map(x=>`<article class="course"><span class="pill">APPROVED SCHOOL</span><h3>${esc(x.name)}</h3></article>`).join(""):'<div class="empty">No schools have been approved yet.</div>';
+}
+async function init(){
+ try{await refreshSession()}catch(e){toast("Account status could not be checked: "+e.message)}
+ await loadPublicData();
+}
+db.auth.onAuthStateChange((event,session)=>{
+ // Do not call Supabase auth methods inside this callback; it can deadlock auth processing.
+ currentUser=session?.user||null;profile=null;updateHeader();
+ if(!currentUser)$("dashboard").classList.add("hidden");
+ else setTimeout(async()=>{try{await loadProfile();await renderDashboard()}catch(e){toast(e.message)}},0);
+});
+init();
+</script>
+</body>
+</html>
