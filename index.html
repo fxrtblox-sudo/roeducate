@@ -1,23 +1,779 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RoEducate — Learn. Develop. Achieve.</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoEducate | Learn. Develop. Achieve.</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--navy:#101c35;--navy2:#172747;--gold:#e7b943;--ink:#182238;--muted:#68758b;--line:#e6eaf0;--bg:#f5f7fb;--white:#fff;--green:#16845b;--red:#bd4545}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{background:var(--navy);color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}.mark{width:38px;height:38px;border-radius:11px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:20px}.brand small{display:block;color:#c6cfdd;font-weight:500;font-size:11px;letter-spacing:1.5px}.top button,.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:700}.top button{background:var(--gold);color:var(--navy)}main{max-width:1120px;margin:auto;padding:34px 20px 70px}.hero{background:linear-gradient(115deg,var(--navy),#243c64);color:white;border-radius:18px;padding:40px;display:grid;grid-template-columns:1.4fr .6fr;gap:25px;align-items:center;box-shadow:0 12px 35px #14213b18}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:12px 0}.hero p{color:#d5deeb;max-width:570px}.hero-art{border:1px solid #ffffff2b;border-radius:16px;padding:24px;text-align:center;background:#ffffff0b}.hero-art strong{font-size:54px;color:var(--gold);display:block}.hero-art span{color:#d5deeb;font-size:13px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}.primary{background:var(--gold);color:var(--navy)}.secondary{background:white;color:var(--navy);border:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;margin:32px 0 14px;gap:15px}.section-head h2{margin:0;font-size:22px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.tile,.panel,.course{background:white;border:1px solid var(--line);border-radius:14px;padding:20px}.tile b{display:block;margin:8px 0 4px}.tile .symbol{width:36px;height:36px;border-radius:10px;background:#fff5d9;color:#77570b;display:grid;place-items:center;font-weight:900}.notice{margin:20px 0;padding:12px 15px;background:#fff8e7;border:1px solid #f0dfb3;border-radius:10px;color:#6f5616;font-size:13px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{background:white;border:1px solid var(--line);border-radius:9px;padding:9px 13px;color:var(--ink);font-weight:650}.tab.active{background:var(--navy);color:white;border-color:var(--navy)}.panel{margin-top:14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700;color:#45516a}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #d9dfE8;border-radius:8px;background:white;color:var(--ink)}.field textarea{min-height:90px;resize:vertical}.btn{background:var(--navy);color:white}.btn.gold{background:var(--gold);color:var(--navy)}.btn.ghost{background:#eef1f6;color:var(--navy)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.course{display:flex;flex-direction:column;gap:8px}.course h3{margin:0}.pill{font-size:11px;font-weight:800;letter-spacing:.5px;background:#eef2f8;color:#44536d;padding:4px 8px;border-radius:20px;display:inline-block;width:max-content}.empty{padding:25px;text-align:center;border:1px dashed #cbd3df;border-radius:12px;color:var(--muted)}.hidden{display:none!important}.small{font-size:12px;color:var(--muted)}.danger{color:var(--red)}.list{display:grid;gap:10px}.item{border:1px solid var(--line);border-radius:10px;padding:13px;display:flex;justify-content:space-between;align-items:center;gap:12px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:12px 18px;border-radius:10px;box-shadow:0 8px 25px #0002;z-index:10}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:27px}.hero-art{display:none}.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.section-head{align-items:start;flex-direction:column}}
-</style></head>
-<body><header class="top"><div class="brand"><div class="mark">R</div><div>RoEducate<small>LEARN. DEVELOP. ACHIEVE.</small></div></div><button id="accountBtn" onclick="showAuth()">Sign in / Register</button></header>
-<main><section class="hero"><div><div class="eyebrow">Education • Training • Progress</div><h1>Build skills.<br>Unlock your potential.</h1><p>A central place for learners, educators and schools to discover training, apply for courses and follow their progress.</p><div class="actions"><button class="btn gold" onclick="showAuth('register')">Create an account</button><button class="btn secondary" onclick="document.getElementById('coursesSection').scrollIntoView({behavior:'smooth'})">Explore courses</button></div></div><div class="hero-art"><strong>R</strong><span>LEARN · DEVELOP · ACHIEVE</span></div></section>
-<div class="notice"><b>Preview version:</b> accounts and course data are saved only in this browser. This is not connected to Supabase yet. Do not enter real or sensitive student information. Roblox and Discord sign-in still need provider setup.</div>
-<section id="authPanel" class="panel hidden"><div class="row"><h2 id="authTitle">Sign in</h2><button class="btn ghost" onclick="hideAuth()">Close</button></div><div class="formgrid"><div class="field"><label>Username</label><input id="authUser" autocomplete="username" placeholder="Choose a username"></div><div class="field"><label>Password</label><input id="authPass" type="password" autocomplete="current-password" placeholder="Enter password"></div><div class="field full"><label>Account type (registration only)</label><select id="authRole"><option value="student">Student</option><option value="educator">Educator</option><option value="school">School representative</option></select></div><div class="field full"><button class="btn gold" id="authSubmit" onclick="submitAuth()">Sign in</button><button class="btn ghost" id="authSwitch" onclick="toggleAuthMode()">Need an account? Register</button></div></div><p class="small">Demo only. Do not reuse a real password.</p></section>
-<section id="dashboard" class="hidden"><div class="section-head"><div><div class="eyebrow">Your workspace</div><h2 id="welcome">Dashboard</h2><div class="muted" id="roleText"></div></div><button class="btn ghost" onclick="logout()">Sign out</button></div><div class="tabs" id="tabs"></div><div id="dashContent"></div></section>
-<section id="coursesSection"><div class="section-head"><div><div class="eyebrow">Course catalogue</div><h2>Explore courses</h2><div class="muted">Courses published by RoEducate administrators.</div></div></div><div id="publicCourses" class="grid"></div></section>
-<section><div class="section-head"><div><div class="eyebrow">A connected learning community</div><h2>One platform, multiple roles</h2></div></div><div class="grid"><div class="tile"><div class="symbol">S</div><b>Students</b><span class="muted">Discover courses, apply and track progress.</span></div><div class="tile"><div class="symbol">E</div><b>Educators</b><span class="muted">Support learners and record course outcomes.</span></div><div class="tile"><div class="symbol">＋</div><b>Schools</b><span class="muted">Apply to join and coordinate your learning community.</span></div></div></section></main><div class="footer">RoEducate · Learn. Develop. Achieve.</div><div id="toast" class="toast hidden"></div>
+:root {
+  --navy:#101d35;
+  --navy2:#1b3153;
+  --gold:#e0ad36;
+  --white:#fff;
+  --bg:#f4f6fa;
+  --text:#172033;
+  --muted:#667085;
+  --border:#e4e8ef;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  background:var(--navy);
+  color:white;
+  border-bottom:4px solid var(--gold);
+}
+.nav{
+  max-width:1100px;
+  margin:auto;
+  padding:17px 22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.brand{font-size:25px;font-weight:bold}
+.brand span{color:var(--gold)}
+.tagline{
+  font-size:10px;
+  letter-spacing:2px;
+  color:#d5deed;
+}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button{
+  background:var(--gold);
+  color:var(--navy);
+  border:0;
+  padding:11px 16px;
+  border-radius:7px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button.secondary{
+  background:var(--navy2);
+  color:white;
+}
+button.outline{
+  background:transparent;
+  border:1px solid #8190a8;
+  color:white;
+}
+main{
+  max-width:1100px;
+  margin:30px auto;
+  padding:0 20px;
+}
+.hero{
+  background:linear-gradient(120deg,var(--navy),#29466e);
+  color:white;
+  padding:55px 40px;
+  border-radius:15px;
+  margin-bottom:25px;
+}
+.hero h1{
+  font-size:clamp(35px,6vw,52px);
+  line-height:1.1;
+  margin:10px 0;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{
+  max-width:600px;
+  color:#e0e7f0;
+  font-size:17px;
+  line-height:1.6;
+}
+.eyebrow{
+  color:var(--gold);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.section{margin:30px 0}
+h2{color:var(--navy);font-size:25px}
+h3{color:var(--navy)}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:17px;
+}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:22px;
+  box-shadow:0 3px 12px #101d3508;
+}
+.card p{color:var(--muted);line-height:1.6}
+label{
+  display:block;
+  margin:13px 0 6px;
+  font-weight:bold;
+  font-size:13px;
+}
+input{
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd3df;
+  border-radius:7px;
+  font-size:15px;
+}
+input:focus{
+  outline:2px solid #e0ad3680;
+  border-color:var(--gold);
+}
+form button{width:100%;margin-top:18px}
+.notice{
+  padding:12px;
+  background:#fff7e6;
+  border:1px solid #f1d28a;
+  border-radius:8px;
+  color:#654b13;
+  font-size:13px;
+}
+.status{
+  display:none;
+  padding:12px;
+  margin-top:12px;
+  border-radius:8px;
+}
+.status.show{display:block}
+.status.error{background:#fef3f2;color:#b42318}
+.status.ok{background:#ecfdf3;color:#067647}
+.pill{
+  background:#edf1f6;
+  color:#344054;
+  border-radius:20px;
+  padding:5px 10px;
+  font-size:12px;
+  font-weight:bold;
+}
+.empty{
+  background:white;
+  border:1px dashed #cbd3df;
+  padding:25px;
+  border-radius:10px;
+  text-align:center;
+  color:var(--muted);
+}
+.hidden{display:none!important}
+.row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+footer{
+  margin-top:50px;
+  background:var(--navy);
+  color:#d7dfec;
+  text-align:center;
+  padding:30px;
+}
+footer a{color:var(--gold)}
+a{color:#9a6b00}
+@media(max-width:600px){
+  .hero{padding:35px 23px}
+  main{padding:0 14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div>
+      <div class="brand">Ro<span>Educate</span></div>
+      <div class="tagline">LEARN. DEVELOP. ACHIEVE.</div>
+    </div>
+
+    <nav id="publicNav">
+      <button class="outline" onclick="showSection('courses')">Courses</button>
+      <button class="outline" onclick="showSection('schools')">Our Schools</button>
+      <button class="outline" onclick="showSection('help')">Help</button>
+      <button onclick="showSection('auth')">Sign In / Register</button>
+    </nav>
+
+    <nav id="userNav" class="hidden">
+      <button class="outline" onclick="showSection('dashboard')">Dashboard</button>
+      <button class="outline" onclick="showSection('courses')">Courses</button>
+      <button onclick="signOut()">Sign Out</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section id="home" class="hero">
+  <div class="eyebrow">Education and development</div>
+  <h1>Learn. Develop.<br><span>Achieve.</span></h1>
+  <p>
+    Welcome to RoEducate, a learning and training platform
+    designed to help students develop skills, complete courses
+    and track their achievements.
+  </p>
+  <button onclick="showSection('courses')">Explore Courses</button>
+</section>
+
+<section id="auth" class="section hidden">
+  <div class="grid">
+
+    <div class="card">
+      <h2>Sign In</h2>
+      <form id="loginForm">
+        <label>Username</label>
+        <input id="loginUsername" required autocomplete="username">
+
+        <label>Password</label>
+        <input id="loginPassword" type="password"
+               required autocomplete="current-password">
+
+        <button type="submit">Sign In</button>
+      </form>
+      <div id="loginStatus" class="status"></div>
+    </div>
+
+    <div class="card">
+      <h2>Create Account</h2>
+      <div class="notice">
+        All new registrations start as student accounts.
+        Other roles require administrator approval.
+      </div>
+
+      <form id="registerForm">
+        <label>Username</label>
+        <input id="regUsername" required minlength="3"
+               maxlength="30" pattern="[A-Za-z0-9_]+">
+
+        <label>Discord Username</label>
+        <input id="regDiscord" required maxlength="50">
+
+        <label>Password</label>
+        <input id="regPassword" type="password"
+               minlength="16" required>
+
+        <label>Confirm Password</label>
+        <input id="regConfirm" type="password"
+               minlength="16" required>
+
+        <button type="submit">Create Account</button>
+      </form>
+      <div id="registerStatus" class="status"></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="courses" class="section">
+  <div class="eyebrow">Explore and apply</div>
+  <h2>Available Courses</h2>
+  <div id="courseList" class="grid">
+    <div class="empty">Loading courses...</div>
+  </div>
+</section>
+
+<section id="schools" class="section">
+  <div class="eyebrow">Our community</div>
+  <h2>Our Schools</h2>
+  <div id="schoolList" class="grid">
+    <div class="empty">Loading approved schools...</div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Want your school to join?</h3>
+    <p>
+      School listings are displayed after approval.
+      Contact the RoEducate team for assistance with applying.
+    </p>
+    <button onclick="showSection('help')">Contact Us</button>
+  </div>
+</section>
+
+<section id="dashboard" class="section hidden">
+  <div class="eyebrow">Your account</div>
+  <div class="row">
+    <h2>Dashboard</h2>
+    <span id="rolePill" class="pill">Student</span>
+  </div>
+
+  <div class="card">
+    <h3 id="welcomeTitle">Welcome</h3>
+    <p id="profileInfo"></p>
+  </div>
+
+  <h3>Your Course Applications</h3>
+  <div id="applicationList" class="grid">
+    <div class="empty">Loading applications...</div>
+  </div>
+
+  <div id="adminPanel" class="card hidden" style="margin-top:20px">
+    <h2>Administrator Management</h2>
+    <p>
+      These controls require three protected Supabase Edge Functions:
+      admin-create-user, admin-list-users and admin-set-user-active.
+      They will not operate until those functions have been deployed.
+    </p>
+
+    <label>New Administrator Username</label>
+    <input id="newAdminUsername">
+
+    <label>Temporary Password (minimum 16 characters)</label>
+    <input id="newAdminPassword" type="password">
+
+    <button onclick="createAdmin()">Create Administrator</button>
+    <button class="secondary" onclick="loadAdmins()">Refresh Administrators</button>
+
+    <div id="adminStatus" class="status"></div>
+    <div id="adminList"></div>
+  </div>
+</section>
+
+<section id="help" class="section hidden">
+  <div class="eyebrow">Support</div>
+  <h2>Help and Assistance</h2>
+  <div class="card">
+    <h3>Need assistance?</h3>
+    <p>
+      For help with your account, applications or courses,
+      visit our Discord server.
+    </p>
+    <p>
+      <a href="https://discord.gg/H5v99DUqj"
+         target="_blank" rel="noopener noreferrer">
+         Join the RoEducate Discord
+      </a>
+    </p>
+    <strong>For further assistance, message fxrtblox.</strong>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> RoEducate
+  <br>Learn. Develop. Achieve.
+  <br>
+  <a href="https://discord.gg/H5v99DUqj">Discord Server</a>
+</footer>
+
 <script>
-const ADMIN_USER='Zack', ADMIN_PASS='Zack123';let mode='login',current=null,tab='overview';const $=id=>document.getElementById(id);const get=(k,d=[])=>{try{return JSON.parse(localStorage.getItem('ro_'+k))??d}catch{return d}};const set=(k,v)=>localStorage.setItem('ro_'+k,JSON.stringify(v));function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2400)}function showAuth(m='login'){mode=m;$('authPanel').classList.remove('hidden');$('authTitle').textContent=mode==='register'?'Create your account':'Sign in';$('authSubmit').textContent=mode==='register'?'Register':'Sign in';$('authSwitch').textContent=mode==='register'?'Already have an account? Sign in':'Need an account? Register';$('authRole').classList.toggle('hidden',mode!=='register');$('authPanel').scrollIntoView({behavior:'smooth'})}function hideAuth(){$('authPanel').classList.add('hidden')}function toggleAuthMode(){showAuth(mode==='register'?'login':'register')}function submitAuth(){let u=$('authUser').value.trim(),p=$('authPass').value;if(!u||!p){toast('Enter a username and password.');return}if(u.toLowerCase()===ADMIN_USER.toLowerCase()&&p===ADMIN_PASS){current={username:'Zack',role:'admin'};hideAuth();render();return}let users=get('users');if(mode==='register'){if(users.some(x=>x.username.toLowerCase()===u.toLowerCase())){toast('That username is already registered.');return}users.push({username:u,password:p,role:$('authRole').value});set('users',users);current={username:u,role:$('authRole').value};}else{let found=users.find(x=>x.username.toLowerCase()===u.toLowerCase()&&x.password===p);if(!found){toast('Account not found. Check your details or register.');return}current={username:found.username,role:found.role}}hideAuth();render()}
-function logout(){current=null;$('dashboard').classList.add('hidden');$('accountBtn').textContent='Sign in / Register';$('accountBtn').onclick=()=>showAuth();toast('Signed out.')}function render(){if(!current)return;$('dashboard').classList.remove('hidden');$('accountBtn').textContent=current.username;$('accountBtn').onclick=()=>{$('dashboard').scrollIntoView({behavior:'smooth'})};$('welcome').textContent='Welcome, '+current.username;$('roleText').textContent=current.role==='admin'?'Administrator workspace':current.role.charAt(0).toUpperCase()+current.role.slice(1)+' workspace';let names=current.role==='admin'?['overview','courses','applications','schools','users']:current.role==='student'?['overview','courses','my applications','school application']:current.role==='educator'?['overview','courses','students']:['overview','school application','students'];$('tabs').innerHTML=names.map(n=>`<button class="tab ${tab===n?'active':''}" onclick="openTab('${n}')">${n.replace(/^./,c=>c.toUpperCase())}</button>`).join('');openTab(names.includes(tab)?tab:'overview')}
-function openTab(t){tab=t;let names=[...$('tabs').querySelectorAll('button')];names.forEach(b=>b.classList.toggle('active',b.textContent.toLowerCase()===t));let c=$('dashContent');if(t==='overview'){c.innerHTML=`<div class="grid"><div class="tile"><b>${get('courses').length}</b><span class="muted">Courses created</span></div><div class="tile"><b>${get('apps').length}</b><span class="muted">Course applications</span></div><div class="tile"><b>${get('schools').length}</b><span class="muted">School applications</span></div></div><p class="small">This is local demo data stored on this device.</p>`}else if(t==='courses'){let admin=current.role==='admin';c.innerHTML=(admin?`<div class="panel"><h3>Create a course</h3><div class="formgrid"><div class="field"><label>Course title</label><input id="ctitle" placeholder="e.g. Introduction to Leadership"></div><div class="field"><label>Publish status</label><select id="cpub"><option value="false">Draft</option><option value="true">Published</option></select></div><div class="field full"><label>Description</label><textarea id="cdesc" placeholder="What will learners study?"></textarea></div><div class="field full"><label>Learning slides / materials (demo)</label><input id="cfile" type="file" multiple accept=".pdf,.ppt,.pptx,.png,.jpg"></div><div class="field full"><button class="btn gold" onclick="createCourse()">Create course</button></div></div></div>`:'')+`<div class="section-head"><h3>Course catalogue</h3></div><div class="grid">${courseCards(admin)}</div>`}else if(t==='my applications'){let a=get('apps').filter(x=>x.student===current.username);c.innerHTML=`<h3>My applications</h3>${a.length?a.map(x=>`<div class="item"><span>${esc(x.title)}</span><span class="pill">${x.status}</span></div>`).join(''):'<div class="empty">You have not applied for any courses yet.</div>'}`}else if(t==='applications'){let a=get('apps');c.innerHTML=`<h3>Course applications</h3>${a.length?a.map((x,i)=>`<div class="item"><span><b>${esc(x.student)}</b> · ${esc(x.title)} <span class="pill">${x.status}</span></span><span><button class="btn ghost" onclick="setApp(${i},'approved')">Approve</button> <button class="btn ghost" onclick="setApp(${i},'rejected')">Reject</button></span></div>`).join(''):'<div class="empty">No applications yet.</div>'}`}else if(t==='school application'){c.innerHTML=`<div class="panel"><h3>Apply for your school to join RoEducate</h3><div class="field"><label>School name</label><input id="schoolName" placeholder="School name"></div><div class="field"><label>Additional information</label><textarea id="schoolInfo" placeholder="Tell us about your school"></textarea></div><button class="btn gold" onclick="applySchool()">Submit application</button></div>`}else if(t==='schools'){let a=get('schools');c.innerHTML=`<h3>School applications</h3>${a.length?a.map((x,i)=>`<div class="item"><span><b>${esc(x.name)}</b><br><span class="small">${esc(x.info||'')}</span> <span class="pill">${x.status}</span></span><span><button class="btn ghost" onclick="setSchool(${i},'approved')">Approve</button> <button class="btn ghost" onclick="setSchool(${i},'rejected')">Reject</button></span></div>`).join(''):'<div class="empty">No school applications yet.</div>'}`}else if(t==='users'||t==='students'){let a=get('users').filter(x=>t==='students'?x.role==='student':true);c.innerHTML=`<h3>${t==='users'?'Registered demo accounts':'Students'}</h3>${a.length?a.map(x=>`<div class="item"><span>${esc(x.username)}</span><span class="pill">${x.role}</span></div>`).join(''):'<div class="empty">No accounts found.</div>'}`}}
-function courseCards(admin=false){let a=get('courses').filter(x=>admin||x.published);return a.length?a.map((x,i)=>`<article class="course"><span class="pill">${x.published?'PUBLISHED':'DRAFT'}</span><h3>${esc(x.title)}</h3><div class="muted">${esc(x.desc||'No description added.')}</div>${!admin&&current?.role==='student'?`<button class="btn gold" onclick="applyCourse(${i})">Apply for course</button>`:''}${admin?`<div class="small">${(x.files||[]).join(', ')||'No materials attached'}</div><button class="btn ghost" onclick="togglePublish(${i})">${x.published?'Unpublish':'Publish'}</button> <button class="btn ghost danger" onclick="deleteCourse(${i})">Delete</button>`:''}</article>`).join(''):'<div class="empty">No courses have been published yet.</div>'}
-function createCourse(){let title=$('ctitle').value.trim();if(!title){toast('Add a course title first.');return}let files=[...($('cfile').files||[])].map(f=>f.name);let a=get('courses');a.push({title,desc:$('cdesc').value,published:$('cpub').value==='true',files});set('courses',a);toast('Course created.');openTab('courses');renderPublic()}function togglePublish(i){let a=get('courses');a[i].published=!a[i].published;set('courses',a);openTab('courses');renderPublic()}function deleteCourse(i){let a=get('courses');a.splice(i,1);set('courses',a);openTab('courses');renderPublic()}function applyCourse(i){let a=get('courses').filter(x=>x.published),x=a[i];if(!x)return;let apps=get('apps');if(apps.some(y=>y.student===current.username&&y.title===x.title)){toast('You have already applied.');return}apps.push({student:current.username,title:x.title,status:'pending'});set('apps',apps);toast('Application submitted.')}function setApp(i,s){let a=get('apps');a[i].status=s;set('apps',a);openTab('applications')}function applySchool(){let n=$('schoolName').value.trim();if(!n){toast('Enter your school name.');return}let a=get('schools');a.push({name:n,info:$('schoolInfo').value,status:'pending'});set('schools',a);toast('School application submitted.')}function setSchool(i,s){let a=get('schools');a[i].status=s;set('schools',a);openTab('schools')}function renderPublic(){$('publicCourses').innerHTML=courseCards(false)}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}renderPublic();
-</script></body></html>
+const SUPABASE_URL =
+"https://wpknmlqumrtdtgprjdgu.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_nXZRhJ1bN1oRYwU9wRyx7Q_hrh-vZ3";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY,
+  {
+    auth:{
+      persistSession:false,
+      autoRefreshToken:false,
+      detectSessionInUrl:false
+    }
+  }
+);
+
+let currentUser = null;
+let currentProfile = null;
+
+function emailFor(username){
+  return username.trim().toLowerCase() +
+    "@accounts.roeducate.invalid";
+}
+
+function showSection(id){
+  ["home","auth","courses","schools","dashboard","help"]
+  .forEach(section=>{
+    document.getElementById(section)
+      .classList.toggle("hidden",section!==id);
+  });
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  if(id==="dashboard") loadDashboard();
+}
+
+function status(id,message,type="error"){
+  const el=document.getElementById(id);
+  el.textContent=message;
+  el.className="status show "+type;
+}
+
+function clearStatus(id){
+  const el=document.getElementById(id);
+  el.textContent="";
+  el.className="status";
+}
+
+function setSignedIn(profile){
+  currentProfile=profile;
+
+  document.getElementById("publicNav")
+    .classList.toggle("hidden",!!profile);
+
+  document.getElementById("userNav")
+    .classList.toggle("hidden",!profile);
+
+  if(profile){
+    document.getElementById("rolePill").textContent=
+      profile.role || "student";
+
+    document.getElementById("welcomeTitle").textContent=
+      "Welcome, "+profile.username;
+
+    document.getElementById("profileInfo").textContent=
+      "Discord: "+(profile.discord_username||"Not provided");
+
+    document.getElementById("adminPanel")
+      .classList.toggle("hidden",profile.role!=="admin");
+  }
+}
+
+async function loadProfile(user){
+  const {data,error}=await db
+    .from("profiles")
+    .select("id,username,discord_username,role")
+    .eq("id",user.id)
+    .single();
+
+  if(error){
+    console.error(error);
+    return null;
+  }
+
+  return data;
+}
+
+document.getElementById("loginForm")
+.addEventListener("submit",async e=>{
+  e.preventDefault();
+  clearStatus("loginStatus");
+
+  const username=
+    document.getElementById("loginUsername").value;
+
+  const password=
+    document.getElementById("loginPassword").value;
+
+  const {data,error}=await db.auth.signInWithPassword({
+    email:emailFor(username),
+    password
+  });
+
+  if(error){
+    status("loginStatus",error.message);
+    return;
+  }
+
+  currentUser=data.user;
+  const profile=await loadProfile(data.user);
+
+  if(!profile){
+    await db.auth.signOut();
+    status("loginStatus","Could not load your profile.");
+    return;
+  }
+
+  setSignedIn(profile);
+  showSection("dashboard");
+});
+
+document.getElementById("registerForm")
+.addEventListener("submit",async e=>{
+  e.preventDefault();
+  clearStatus("registerStatus");
+
+  const username=
+    document.getElementById("regUsername").value.trim();
+
+  const discord=
+    document.getElementById("regDiscord").value.trim();
+
+  const password=
+    document.getElementById("regPassword").value;
+
+  const confirm=
+    document.getElementById("regConfirm").value;
+
+  if(password.length<16){
+    status("registerStatus",
+      "Your password must be at least 16 characters.");
+    return;
+  }
+
+  if(password!==confirm){
+    status("registerStatus","Passwords do not match.");
+    return;
+  }
+
+  const {data,error}=await db.auth.signUp({
+    email:emailFor(username),
+    password,
+    options:{
+      data:{
+        username,
+        discord_username:discord,
+        role:"student"
+      }
+    }
+  });
+
+  if(error){
+    status("registerStatus",error.message);
+    return;
+  }
+
+  if(data.session){
+    await db.auth.signOut();
+  }
+
+  status(
+    "registerStatus",
+    "Account registration submitted. You can now try signing in.",
+    "ok"
+  );
+
+  document.getElementById("registerForm").reset();
+});
+
+async function signOut(){
+  await db.auth.signOut();
+  currentUser=null;
+  currentProfile=null;
+  setSignedIn(null);
+  showSection("home");
+}
+
+async function loadCourses(){
+  const box=document.getElementById("courseList");
+
+  const {data,error}=await db
+    .from("courses")
+    .select("id,title,description")
+    .eq("status","published")
+    .order("title");
+
+  if(error){
+    box.innerHTML=
+      '<div class="empty">Courses could not be loaded.</div>';
+    console.error(error);
+    return;
+  }
+
+  if(!data || data.length===0){
+    box.innerHTML=
+      '<div class="empty">There are no published courses yet.</div>';
+    return;
+  }
+
+  box.innerHTML="";
+
+  data.forEach(course=>{
+    const card=document.createElement("div");
+    card.className="card";
+
+    const title=document.createElement("h3");
+    title.textContent=course.title;
+
+    const description=document.createElement("p");
+    description.textContent=course.description||"";
+
+    const button=document.createElement("button");
+    button.textContent="Apply for Course";
+    button.onclick=()=>applyCourse(course.id);
+
+    card.append(title,description,button);
+    box.append(card);
+  });
+}
+
+async function applyCourse(courseId){
+  if(!currentUser){
+    showSection("auth");
+    status("loginStatus","Please sign in first.");
+    return;
+  }
+
+  const {error}=await db
+    .from("course_applications")
+    .insert({
+      student_id:currentUser.id,
+      course_id:courseId,
+      status:"pending"
+    });
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  alert("Your application has been submitted.");
+  loadDashboard();
+}
+
+async function loadSchools(){
+  const box=document.getElementById("schoolList");
+
+  const {data,error}=await db
+    .from("schools")
+    .select("id,name")
+    .eq("status","approved")
+    .order("name");
+
+  if(error){
+    box.innerHTML=
+      '<div class="empty">Schools could not be loaded.</div>';
+    return;
+  }
+
+  if(!data || data.length===0){
+    box.innerHTML=
+      '<div class="empty">No schools have been approved yet.</div>';
+    return;
+  }
+
+  box.innerHTML="";
+
+  data.forEach(school=>{
+    const card=document.createElement("div");
+    card.className="card";
+
+    const title=document.createElement("h3");
+    title.textContent=school.name;
+
+    card.append(title);
+    box.append(card);
+  });
+}
+
+async function loadDashboard(){
+  if(!currentUser || !currentProfile) return;
+
+  const box=document.getElementById("applicationList");
+
+  const {data,error}=await db
+    .from("course_applications")
+    .select("id,status,created_at,courses(title)")
+    .eq("student_id",currentUser.id)
+    .order("created_at",{ascending:false});
+
+  if(error){
+    box.innerHTML=
+      '<div class="empty">Applications could not be loaded.</div>';
+    return;
+  }
+
+  if(!data || data.length===0){
+    box.innerHTML=
+      '<div class="empty">You have not applied for any courses yet.</div>';
+    return;
+  }
+
+  box.innerHTML="";
+
+  data.forEach(application=>{
+    const card=document.createElement("div");
+    card.className="card";
+
+    const title=document.createElement("h3");
+    title.textContent=
+      application.courses?.title||"Course";
+
+    const p=document.createElement("p");
+    p.textContent="Status: "+application.status;
+
+    card.append(title,p);
+    box.append(card);
+  });
+}
+
+async function adminCall(name,body){
+  const {data,error}=await db.functions.invoke(name,{body});
+  if(error) throw error;
+  return data;
+}
+
+async function createAdmin(){
+  const username=
+    document.getElementById("newAdminUsername").value.trim();
+
+  const password=
+    document.getElementById("newAdminPassword").value;
+
+  if(!username || password.length<16){
+    status("adminStatus",
+      "Enter a username and a password of at least 16 characters.");
+    return;
+  }
+
+  try{
+    await adminCall("admin-create-user",{username,password});
+    status("adminStatus","Administrator created.","ok");
+    loadAdmins();
+  }catch(error){
+    status("adminStatus",
+      error.message||"Secure administrator function is not configured.");
+  }
+}
+
+async function loadAdmins(){
+  try{
+    const result=await adminCall("admin-list-users",{});
+    const box=document.getElementById("adminList");
+    box.innerHTML="";
+
+    (result.users||[]).forEach(user=>{
+      const item=document.createElement("div");
+      item.className="card";
+
+      const name=document.createElement("strong");
+      name.textContent=user.username;
+
+      const button=document.createElement("button");
+      button.textContent=
+        user.is_active===false?"Reactivate":"Deactivate";
+
+      button.onclick=()=>setAdminActive(
+        user.id,user.is_active===false
+      );
+
+      item.append(name,button);
+      box.append(item);
+    });
+  }catch(error){
+    status("adminStatus",
+      error.message||"Secure administrator function is not configured.");
+  }
+}
+
+async function setAdminActive(userId,active){
+  try{
+    await adminCall("admin-set-user-active",{
+      user_id:userId,
+      is_active:active
+    });
+    await loadAdmins();
+  }catch(error){
+    status("adminStatus",
+      error.message||"Administrator update failed.");
+  }
+}
+
+document.getElementById("year").textContent=
+  new Date().getFullYear();
+
+loadCourses();
+loadSchools();
+</script>
+</body>
+</html>
