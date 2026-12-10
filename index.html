@@ -4,191 +4,257 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d35">
 <title>RoEducate | Learn. Develop. Achieve.</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root {
   --navy:#101d35;
-  --navy2:#1b3153;
+  --navy2:#192d4c;
+  --navy3:#263e60;
   --gold:#e0ad36;
+  --gold-light:#fff5dc;
+  --bg:#f3f5f9;
   --white:#fff;
-  --bg:#f4f6fa;
-  --text:#172033;
-  --muted:#667085;
-  --border:#e4e8ef;
+  --text:#17243a;
+  --muted:#718096;
+  --border:#e5eaf1;
+  --green:#16865b;
+  --red:#c03939;
+  --shadow:0 12px 35px rgba(16,29,53,.07);
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
   margin:0;
-  font-family:Arial,sans-serif;
+  font-family:Inter,Arial,sans-serif;
   background:var(--bg);
   color:var(--text);
+}
+button,input{font:inherit}
+button{
+  border:0;
+  cursor:pointer;
+  font-weight:700;
+  border-radius:9px;
+  padding:12px 17px;
+  transition:.2s;
+}
+button:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.primary{background:var(--gold);color:var(--navy)}
+.dark{background:var(--navy);color:white}
+.light{background:#edf1f7;color:var(--navy)}
+.outline{
+  background:transparent;
+  border:1px solid #ffffff55;
+  color:white;
 }
 header{
   background:var(--navy);
   color:white;
-  border-bottom:4px solid var(--gold);
+  border-bottom:3px solid var(--gold);
+  position:sticky;
+  top:0;
+  z-index:10;
 }
 .nav{
-  max-width:1100px;
+  max-width:1200px;
   margin:auto;
-  padding:17px 22px;
+  padding:17px 24px;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:15px;
+  gap:18px;
   flex-wrap:wrap;
 }
-.brand{font-size:25px;font-weight:bold}
+.brand{font-size:25px;font-weight:850;letter-spacing:-.8px}
 .brand span{color:var(--gold)}
 .tagline{
-  font-size:10px;
-  letter-spacing:2px;
-  color:#d5deed;
+  font-size:9px;
+  letter-spacing:3px;
+  color:#bfcadd;
+  margin-top:4px;
 }
 nav{display:flex;gap:8px;flex-wrap:wrap}
-button{
-  background:var(--gold);
-  color:var(--navy);
-  border:0;
-  padding:11px 16px;
-  border-radius:7px;
-  font-weight:bold;
-  cursor:pointer;
-}
-button.secondary{
-  background:var(--navy2);
-  color:white;
-}
-button.outline{
-  background:transparent;
-  border:1px solid #8190a8;
-  color:white;
-}
-main{
-  max-width:1100px;
-  margin:30px auto;
-  padding:0 20px;
-}
+nav button{font-size:13px;padding:10px 13px}
+main{max-width:1200px;margin:35px auto;padding:0 22px}
 .hero{
-  background:linear-gradient(120deg,var(--navy),#29466e);
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(120deg,#101d35,#263f64);
   color:white;
-  padding:55px 40px;
-  border-radius:15px;
-  margin-bottom:25px;
+  border-radius:22px;
+  padding:70px 55px;
+  box-shadow:var(--shadow);
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  width:380px;height:380px;
+  right:-100px;top:-130px;
+  border:1px solid #ffffff19;
+  border-radius:50%;
+  box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05;
+}
+.eyebrow{
+  color:var(--gold);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
 }
 .hero h1{
-  font-size:clamp(35px,6vw,52px);
-  line-height:1.1;
-  margin:10px 0;
+  font-size:clamp(40px,6vw,66px);
+  line-height:1.04;
+  letter-spacing:-2px;
+  margin:17px 0;
 }
 .hero h1 span{color:var(--gold)}
 .hero p{
   max-width:600px;
-  color:#e0e7f0;
+  color:#d8e0ec;
+  line-height:1.8;
   font-size:17px;
-  line-height:1.6;
 }
-.eyebrow{
-  color:var(--gold);
-  font-size:12px;
-  font-weight:bold;
-  letter-spacing:2px;
-  text-transform:uppercase;
-}
-.section{margin:30px 0}
-h2{color:var(--navy);font-size:25px}
-h3{color:var(--navy)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.section{margin:40px 0}
+.section-head{margin-bottom:20px}
+.section-head h2{font-size:29px;margin:8px 0;color:var(--navy)}
+.section-head p{color:var(--muted);line-height:1.6}
 .grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-  gap:17px;
+  grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
+  gap:18px;
 }
 .card{
   background:white;
   border:1px solid var(--border);
-  border-radius:12px;
-  padding:22px;
-  box-shadow:0 3px 12px #101d3508;
+  border-radius:15px;
+  padding:23px;
+  box-shadow:0 4px 18px #101d3508;
 }
-.card p{color:var(--muted);line-height:1.6}
+.card h2,.card h3{color:var(--navy);margin-top:0}
+.card p{color:var(--muted);line-height:1.65}
+.feature{
+  border-top:3px solid var(--gold);
+}
+.feature-icon{
+  width:42px;height:42px;
+  border-radius:12px;
+  display:grid;place-items:center;
+  background:var(--gold-light);
+  color:#8b6411;
+  font-size:19px;
+  margin-bottom:17px;
+}
 label{
   display:block;
-  margin:13px 0 6px;
-  font-weight:bold;
+  font-weight:700;
   font-size:13px;
+  margin:15px 0 7px;
 }
 input{
   width:100%;
-  padding:12px;
-  border:1px solid #cbd3df;
-  border-radius:7px;
+  border:1px solid #d8dfeb;
+  background:#fbfcfe;
+  padding:13px 14px;
+  border-radius:9px;
   font-size:15px;
+  outline:none;
 }
 input:focus{
-  outline:2px solid #e0ad3680;
   border-color:var(--gold);
+  box-shadow:0 0 0 3px #e0ad3620;
 }
-form button{width:100%;margin-top:18px}
+form button{width:100%;margin-top:20px}
 .notice{
-  padding:12px;
-  background:#fff7e6;
-  border:1px solid #f1d28a;
-  border-radius:8px;
-  color:#654b13;
+  background:var(--gold-light);
+  color:#745616;
+  border:1px solid #f1d999;
+  padding:13px;
+  border-radius:10px;
   font-size:13px;
+  line-height:1.6;
 }
 .status{
   display:none;
-  padding:12px;
-  margin-top:12px;
-  border-radius:8px;
+  padding:13px;
+  margin-top:15px;
+  border-radius:9px;
+  font-size:13px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
 }
 .status.show{display:block}
-.status.error{background:#fef3f2;color:#b42318}
-.status.ok{background:#ecfdf3;color:#067647}
+.status.error{background:#fff0ef;color:var(--red)}
+.status.ok{background:#eaf8f0;color:var(--green)}
 .pill{
-  background:#edf1f6;
-  color:#344054;
-  border-radius:20px;
-  padding:5px 10px;
-  font-size:12px;
-  font-weight:bold;
+  display:inline-block;
+  padding:6px 11px;
+  border-radius:30px;
+  background:#edf1f7;
+  color:var(--navy);
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
 }
 .empty{
+  grid-column:1/-1;
   background:white;
-  border:1px dashed #cbd3df;
-  padding:25px;
-  border-radius:10px;
+  border:1px dashed #cbd4e1;
+  border-radius:13px;
+  padding:35px 20px;
   text-align:center;
   color:var(--muted);
+  line-height:1.7;
 }
 .hidden{display:none!important}
 .row{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:12px;
+  gap:14px;
   flex-wrap:wrap;
 }
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:13px;
+  margin:20px 0;
+}
+.stat{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:19px;
+}
+.stat strong{display:block;font-size:27px;color:var(--navy)}
+.stat span{font-size:12px;color:var(--muted)}
 footer{
-  margin-top:50px;
+  margin-top:70px;
   background:var(--navy);
-  color:#d7dfec;
+  color:#cbd5e3;
   text-align:center;
-  padding:30px;
+  padding:35px 20px;
+  line-height:2;
 }
 footer a{color:var(--gold)}
-a{color:#9a6b00}
-@media(max-width:600px){
-  .hero{padding:35px 23px}
-  main{padding:0 14px}
+a{color:#956b12}
+hr{border:0;border-top:1px solid var(--border);margin:22px 0}
+@media(max-width:650px){
+  .nav{padding:14px}
+  nav{width:100%}
+  nav button{flex:1}
+  main{padding:0 14px;margin-top:20px}
+  .hero{padding:42px 24px;border-radius:15px}
+  .hero h1{letter-spacing:-1px}
+  .section-head h2{font-size:25px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
   <div class="nav">
     <div>
@@ -198,46 +264,74 @@ a{color:#9a6b00}
 
     <nav id="publicNav">
       <button class="outline" onclick="showSection('courses')">Courses</button>
-      <button class="outline" onclick="showSection('schools')">Our Schools</button>
+      <button class="outline" onclick="showSection('schools')">Schools</button>
       <button class="outline" onclick="showSection('help')">Help</button>
-      <button onclick="showSection('auth')">Sign In / Register</button>
+      <button class="primary" onclick="showSection('auth')">Sign In</button>
     </nav>
 
     <nav id="userNav" class="hidden">
       <button class="outline" onclick="showSection('dashboard')">Dashboard</button>
       <button class="outline" onclick="showSection('courses')">Courses</button>
-      <button onclick="signOut()">Sign Out</button>
+      <button class="primary" onclick="signOut()">Sign Out</button>
     </nav>
   </div>
 </header>
 
 <main>
-
 <section id="home" class="hero">
-  <div class="eyebrow">Education and development</div>
+  <div class="eyebrow">Education • Training • Achievement</div>
   <h1>Learn. Develop.<br><span>Achieve.</span></h1>
   <p>
-    Welcome to RoEducate, a learning and training platform
-    designed to help students develop skills, complete courses
-    and track their achievements.
+    Develop your knowledge, build new skills and track your
+    achievements through RoEducate's learning platform.
   </p>
-  <button onclick="showSection('courses')">Explore Courses</button>
+  <div class="hero-actions">
+    <button class="primary" onclick="showSection('courses')">Explore Courses</button>
+    <button class="outline" onclick="showSection('auth')">Create an Account</button>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div class="eyebrow">The RoEducate experience</div>
+    <h2>Learning with purpose.</h2>
+    <p>A central place to access courses and follow your development.</p>
+  </div>
+  <div class="grid">
+    <div class="card feature">
+      <div class="feature-icon">01</div>
+      <h3>Learn</h3>
+      <p>Explore available training courses and learning materials.</p>
+    </div>
+    <div class="card feature">
+      <div class="feature-icon">02</div>
+      <h3>Develop</h3>
+      <p>Build knowledge and follow your learning progress.</p>
+    </div>
+    <div class="card feature">
+      <div class="feature-icon">03</div>
+      <h3>Achieve</h3>
+      <p>Keep track of applications and completed achievements.</p>
+    </div>
+  </div>
 </section>
 
 <section id="auth" class="section hidden">
-  <div class="grid">
+  <div class="section-head">
+    <div class="eyebrow">Your RoEducate account</div>
+    <h2>Welcome back.</h2>
+    <p>Sign in or create your student account.</p>
+  </div>
 
+  <div class="grid">
     <div class="card">
       <h2>Sign In</h2>
       <form id="loginForm">
-        <label>Username</label>
+        <label for="loginUsername">Username</label>
         <input id="loginUsername" required autocomplete="username">
-
-        <label>Password</label>
-        <input id="loginPassword" type="password"
-               required autocomplete="current-password">
-
-        <button type="submit">Sign In</button>
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" required autocomplete="current-password">
+        <button class="dark" type="submit">Sign In</button>
       </form>
       <div id="loginStatus" class="status"></div>
     </div>
@@ -245,165 +339,183 @@ a{color:#9a6b00}
     <div class="card">
       <h2>Create Account</h2>
       <div class="notice">
-        All new registrations start as student accounts.
-        Other roles require administrator approval.
+        New accounts are created as students. Educator, school and
+        administrator permissions must be approved securely.
       </div>
-
       <form id="registerForm">
-        <label>Username</label>
-        <input id="regUsername" required minlength="3"
-               maxlength="30" pattern="[A-Za-z0-9_]+">
-
-        <label>Discord Username</label>
+        <label for="regUsername">Username</label>
+        <input id="regUsername" required minlength="3" maxlength="30"
+          pattern="[A-Za-z0-9_]+" autocomplete="username">
+        <label for="regDiscord">Discord Username</label>
         <input id="regDiscord" required maxlength="50">
-
-        <label>Password</label>
-        <input id="regPassword" type="password"
-               minlength="16" required>
-
-        <label>Confirm Password</label>
-        <input id="regConfirm" type="password"
-               minlength="16" required>
-
-        <button type="submit">Create Account</button>
+        <label for="regPassword">Password</label>
+        <input id="regPassword" type="password" minlength="16" required
+          autocomplete="new-password">
+        <label for="regConfirm">Confirm Password</label>
+        <input id="regConfirm" type="password" minlength="16" required
+          autocomplete="new-password">
+        <button class="primary" type="submit">Create Account</button>
       </form>
       <div id="registerStatus" class="status"></div>
     </div>
-
   </div>
 </section>
 
 <section id="courses" class="section">
-  <div class="eyebrow">Explore and apply</div>
-  <h2>Available Courses</h2>
+  <div class="section-head">
+    <div class="eyebrow">Explore and apply</div>
+    <h2>Available Courses</h2>
+    <p>Browse courses currently published by RoEducate.</p>
+  </div>
   <div id="courseList" class="grid">
     <div class="empty">Loading courses...</div>
   </div>
 </section>
 
 <section id="schools" class="section">
-  <div class="eyebrow">Our community</div>
-  <h2>Our Schools</h2>
+  <div class="section-head">
+    <div class="eyebrow">Our community</div>
+    <h2>Our Schools</h2>
+    <p>Discover schools that have been approved to join RoEducate.</p>
+  </div>
   <div id="schoolList" class="grid">
-    <div class="empty">Loading approved schools...</div>
+    <div class="empty">Loading schools...</div>
   </div>
   <div class="card" style="margin-top:18px">
-    <h3>Want your school to join?</h3>
-    <p>
-      School listings are displayed after approval.
-      Contact the RoEducate team for assistance with applying.
-    </p>
-    <button onclick="showSection('help')">Contact Us</button>
+    <h3>Interested in joining RoEducate?</h3>
+    <p>Contact our team through Discord to enquire about a school application.</p>
+    <a href="https://discord.gg/H5v99DUqj" target="_blank" rel="noopener noreferrer">
+      Contact RoEducate
+    </a>
   </div>
 </section>
 
 <section id="dashboard" class="section hidden">
-  <div class="eyebrow">Your account</div>
-  <div class="row">
-    <h2>Dashboard</h2>
-    <span id="rolePill" class="pill">Student</span>
+  <div class="section-head">
+    <div class="eyebrow">Your personal area</div>
+    <div class="row">
+      <h2>Dashboard</h2>
+      <span id="rolePill" class="pill">Student</span>
+    </div>
+    <p id="dashboardSubtitle">Your learning activity in one place.</p>
   </div>
 
   <div class="card">
-    <h3 id="welcomeTitle">Welcome</h3>
+    <h2 id="welcomeTitle">Welcome</h2>
     <p id="profileInfo"></p>
   </div>
 
-  <h3>Your Course Applications</h3>
+  <div class="stats">
+    <div class="stat"><strong id="applicationCount">0</strong><span>Applications</span></div>
+    <div class="stat"><strong id="approvedCount">0</strong><span>Approved</span></div>
+    <div class="stat"><strong id="completedCount">0</strong><span>Completed</span></div>
+  </div>
+
+  <div class="row">
+    <h2>Your Course Applications</h2>
+    <button class="light" onclick="loadDashboard()">Refresh</button>
+  </div>
   <div id="applicationList" class="grid">
     <div class="empty">Loading applications...</div>
   </div>
 
-  <div id="adminPanel" class="card hidden" style="margin-top:20px">
+  <div id="adminPanel" class="card hidden" style="margin-top:25px">
+    <div class="eyebrow">Restricted access</div>
     <h2>Administrator Management</h2>
     <p>
-      These controls require three protected Supabase Edge Functions:
-      admin-create-user, admin-list-users and admin-set-user-active.
-      They will not operate until those functions have been deployed.
+      Administrator tools are only available after the protected
+      Supabase administrator functions have been deployed.
     </p>
-
-    <label>New Administrator Username</label>
-    <input id="newAdminUsername">
-
-    <label>Temporary Password (minimum 16 characters)</label>
-    <input id="newAdminPassword" type="password">
-
-    <button onclick="createAdmin()">Create Administrator</button>
-    <button class="secondary" onclick="loadAdmins()">Refresh Administrators</button>
-
+    <div class="notice">
+      This page does not grant administrator access by itself.
+      Account creation, role changes and account deactivation must
+      be checked by the secure server.
+    </div>
+    <hr>
+    <h3>Create Administrator</h3>
+    <label for="newAdminUsername">Username</label>
+    <input id="newAdminUsername" autocomplete="off">
+    <label for="newAdminPassword">Temporary Password</label>
+    <input id="newAdminPassword" type="password" autocomplete="new-password">
+    <button class="primary" onclick="createAdmin()">Create Administrator</button>
+    <button class="dark" onclick="loadAdmins()">Refresh Administrators</button>
     <div id="adminStatus" class="status"></div>
     <div id="adminList"></div>
   </div>
 </section>
 
 <section id="help" class="section hidden">
-  <div class="eyebrow">Support</div>
-  <h2>Help and Assistance</h2>
+  <div class="section-head">
+    <div class="eyebrow">Support centre</div>
+    <h2>How can we help?</h2>
+    <p>Get assistance with your RoEducate account or learning.</p>
+  </div>
   <div class="card">
-    <h3>Need assistance?</h3>
-    <p>
-      For help with your account, applications or courses,
-      visit our Discord server.
-    </p>
-    <p>
-      <a href="https://discord.gg/H5v99DUqj"
-         target="_blank" rel="noopener noreferrer">
-         Join the RoEducate Discord
-      </a>
-    </p>
+    <h3>RoEducate Discord</h3>
+    <p>For account support, course enquiries and further assistance, visit our Discord.</p>
+    <p><a href="https://discord.gg/H5v99DUqj" target="_blank" rel="noopener noreferrer">
+      Join the RoEducate Discord
+    </a></p>
     <strong>For further assistance, message fxrtblox.</strong>
   </div>
 </section>
-
 </main>
 
 <footer>
-  © <span id="year"></span> RoEducate
-  <br>Learn. Develop. Achieve.
-  <br>
+  <strong>RoEducate</strong><br>
+  Learn. Develop. Achieve.<br>
+  © <span id="year"></span> RoEducate<br>
   <a href="https://discord.gg/H5v99DUqj">Discord Server</a>
 </footer>
 
 <script>
-const SUPABASE_URL =
-"https://wpknmlqumrtdtgprjdgu.supabase.co";
+const SUPABASE_URL = "https://wpknmlqumrtdtgprjdgu.supabase.co";
 
+/* Legacy public anon key supplied for this RoEducate project.
+   Never put a service_role or sb_secret key in frontend code. */
 const SUPABASE_KEY =
-"sb_publishable_nXZRhJ1bN1oRYwU9wRyx7Q_hrh-vZ3";
+"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indwa25tbHF1bXJ0ZHRncHJqZGd1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDMwNDMsImV4cCI6MjExMjQxOTA0M30.uTb6iIjOzoUyoHwg-KMY7PJIqBIKTOaHkY0ntnW-l5A";
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY,
-  {
-    auth:{
-      persistSession:false,
-      autoRefreshToken:false,
-      detectSessionInUrl:false
-    }
-  }
-);
-
+let db = null;
 let currentUser = null;
 let currentProfile = null;
+let supabaseReady = false;
+
+function initialiseSupabase(){
+  if(!window.supabase || !window.supabase.createClient){
+    console.error("Supabase library failed to load.");
+    return false;
+  }
+  try{
+    db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
+      auth:{
+        persistSession:true,
+        autoRefreshToken:true,
+        detectSessionInUrl:true
+      }
+    });
+    return true;
+  }catch(error){
+    console.error(error);
+    return false;
+  }
+}
+
+supabaseReady = initialiseSupabase();
 
 function emailFor(username){
-  return username.trim().toLowerCase() +
-    "@accounts.roeducate.invalid";
+  return username.trim().toLowerCase()+"@roeducate.example";
 }
 
 function showSection(id){
-  ["home","auth","courses","schools","dashboard","help"]
-  .forEach(section=>{
-    document.getElementById(section)
-      .classList.toggle("hidden",section!==id);
+  ["home","auth","courses","schools","dashboard","help"].forEach(section=>{
+    document.getElementById(section).classList.toggle("hidden",section!==id);
   });
-
   window.scrollTo({top:0,behavior:"smooth"});
-
   if(id==="dashboard") loadDashboard();
 }
 
-function status(id,message,type="error"){
+function showStatus(id,message,type="error"){
   const el=document.getElementById(id);
   el.textContent=message;
   el.className="status show "+type;
@@ -417,53 +529,43 @@ function clearStatus(id){
 
 function setSignedIn(profile){
   currentProfile=profile;
-
-  document.getElementById("publicNav")
-    .classList.toggle("hidden",!!profile);
-
-  document.getElementById("userNav")
-    .classList.toggle("hidden",!profile);
+  document.getElementById("publicNav").classList.toggle("hidden",!!profile);
+  document.getElementById("userNav").classList.toggle("hidden",!profile);
 
   if(profile){
-    document.getElementById("rolePill").textContent=
-      profile.role || "student";
-
-    document.getElementById("welcomeTitle").textContent=
-      "Welcome, "+profile.username;
-
+    document.getElementById("rolePill").textContent=profile.role||"student";
+    document.getElementById("welcomeTitle").textContent="Welcome, "+profile.username;
     document.getElementById("profileInfo").textContent=
       "Discord: "+(profile.discord_username||"Not provided");
-
-    document.getElementById("adminPanel")
-      .classList.toggle("hidden",profile.role!=="admin");
+    document.getElementById("adminPanel").classList.toggle("hidden",profile.role!=="admin");
+  }else{
+    document.getElementById("adminPanel").classList.add("hidden");
   }
 }
 
 async function loadProfile(user){
-  const {data,error}=await db
-    .from("profiles")
+  const {data,error}=await db.from("profiles")
     .select("id,username,discord_username,role")
-    .eq("id",user.id)
-    .single();
+    .eq("id",user.id).single();
 
   if(error){
-    console.error(error);
+    console.error("Profile lookup:",error);
     return null;
   }
-
   return data;
 }
 
-document.getElementById("loginForm")
-.addEventListener("submit",async e=>{
+document.getElementById("loginForm").addEventListener("submit",async e=>{
   e.preventDefault();
   clearStatus("loginStatus");
 
-  const username=
-    document.getElementById("loginUsername").value;
+  if(!supabaseReady){
+    showStatus("loginStatus","Supabase could not initialise. Check the public API key and project URL.");
+    return;
+  }
 
-  const password=
-    document.getElementById("loginPassword").value;
+  const username=document.getElementById("loginUsername").value.trim();
+  const password=document.getElementById("loginPassword").value;
 
   const {data,error}=await db.auth.signInWithPassword({
     email:emailFor(username),
@@ -471,7 +573,7 @@ document.getElementById("loginForm")
   });
 
   if(error){
-    status("loginStatus",error.message);
+    showStatus("loginStatus",error.message);
     return;
   }
 
@@ -480,7 +582,8 @@ document.getElementById("loginForm")
 
   if(!profile){
     await db.auth.signOut();
-    status("loginStatus","Could not load your profile.");
+    currentUser=null;
+    showStatus("loginStatus","Your account was found, but its profile could not be loaded. Please contact support.");
     return;
   }
 
@@ -488,31 +591,30 @@ document.getElementById("loginForm")
   showSection("dashboard");
 });
 
-document.getElementById("registerForm")
-.addEventListener("submit",async e=>{
+document.getElementById("registerForm").addEventListener("submit",async e=>{
   e.preventDefault();
   clearStatus("registerStatus");
 
-  const username=
-    document.getElementById("regUsername").value.trim();
-
-  const discord=
-    document.getElementById("regDiscord").value.trim();
-
-  const password=
-    document.getElementById("regPassword").value;
-
-  const confirm=
-    document.getElementById("regConfirm").value;
-
-  if(password.length<16){
-    status("registerStatus",
-      "Your password must be at least 16 characters.");
+  if(!supabaseReady){
+    showStatus("registerStatus","Supabase could not initialise. Check the public API key and project URL.");
     return;
   }
 
+  const username=document.getElementById("regUsername").value.trim();
+  const discord=document.getElementById("regDiscord").value.trim();
+  const password=document.getElementById("regPassword").value;
+  const confirm=document.getElementById("regConfirm").value;
+
+  if(!/^[A-Za-z0-9_]{3,30}$/.test(username)){
+    showStatus("registerStatus","Use 3–30 letters, numbers or underscores for your username.");
+    return;
+  }
+  if(password.length<16){
+    showStatus("registerStatus","Your password must be at least 16 characters.");
+    return;
+  }
   if(password!==confirm){
-    status("registerStatus","Passwords do not match.");
+    showStatus("registerStatus","Your passwords do not match.");
     return;
   }
 
@@ -521,78 +623,68 @@ document.getElementById("registerForm")
     password,
     options:{
       data:{
-        username,
-        discord_username:discord,
-        role:"student"
+        username:username,
+        discord_username:discord
       }
     }
   });
 
   if(error){
-    status("registerStatus",error.message);
+    showStatus("registerStatus",error.message);
     return;
   }
 
-  if(data.session){
-    await db.auth.signOut();
-  }
+  if(data.session) await db.auth.signOut();
 
-  status(
-    "registerStatus",
-    "Account registration submitted. You can now try signing in.",
+  showStatus("registerStatus",
+    "Registration submitted. Try signing in. If Supabase requires email confirmation, the authentication settings need changing.",
     "ok"
   );
-
   document.getElementById("registerForm").reset();
 });
 
 async function signOut(){
-  await db.auth.signOut();
+  if(db) await db.auth.signOut();
   currentUser=null;
-  currentProfile=null;
   setSignedIn(null);
   showSection("home");
 }
 
 async function loadCourses(){
   const box=document.getElementById("courseList");
+  if(!supabaseReady){
+    box.innerHTML='<div class="empty">The Supabase connection is not ready. Check your project settings.</div>';
+    return;
+  }
 
-  const {data,error}=await db
-    .from("courses")
+  const {data,error}=await db.from("courses")
     .select("id,title,description")
     .eq("status","published")
     .order("title");
 
   if(error){
-    box.innerHTML=
-      '<div class="empty">Courses could not be loaded.</div>';
     console.error(error);
+    box.innerHTML='<div class="empty">Courses could not be loaded. Please try again later.</div>';
     return;
   }
-
-  if(!data || data.length===0){
-    box.innerHTML=
-      '<div class="empty">There are no published courses yet.</div>';
+  if(!data || !data.length){
+    box.innerHTML='<div class="empty">No published courses yet.<br>Check back when new courses are available.</div>';
     return;
   }
 
   box.innerHTML="";
-
   data.forEach(course=>{
-    const card=document.createElement("div");
-    card.className="card";
-
+    const card=document.createElement("article");
+    card.className="card feature";
     const title=document.createElement("h3");
     title.textContent=course.title;
-
-    const description=document.createElement("p");
-    description.textContent=course.description||"";
-
+    const desc=document.createElement("p");
+    desc.textContent=course.description||"Course information will be available soon.";
     const button=document.createElement("button");
+    button.className="primary";
     button.textContent="Apply for Course";
     button.onclick=()=>applyCourse(course.id);
-
-    card.append(title,description,button);
+    card.append(title,desc,button);
     box.append(card);
   });
 }
@@ -600,57 +692,53 @@ async function loadCourses(){
 async function applyCourse(courseId){
   if(!currentUser){
     showSection("auth");
-    status("loginStatus","Please sign in first.");
+    showStatus("loginStatus","Please sign in before applying.");
     return;
   }
 
-  const {error}=await db
-    .from("course_applications")
-    .insert({
-      student_id:currentUser.id,
-      course_id:courseId,
-      status:"pending"
-    });
+  const {error}=await db.from("course_applications").insert({
+    student_id:currentUser.id,
+    course_id:courseId,
+    status:"pending"
+  });
 
   if(error){
-    alert(error.message);
+    alert("Your application could not be submitted: "+error.message);
     return;
   }
 
-  alert("Your application has been submitted.");
+  alert("Your course application has been submitted.");
   loadDashboard();
 }
 
 async function loadSchools(){
   const box=document.getElementById("schoolList");
+  if(!supabaseReady){
+    box.innerHTML='<div class="empty">Supabase connection is not ready.</div>';
+    return;
+  }
 
-  const {data,error}=await db
-    .from("schools")
+  const {data,error}=await db.from("schools")
     .select("id,name")
     .eq("status","approved")
     .order("name");
 
   if(error){
-    box.innerHTML=
-      '<div class="empty">Schools could not be loaded.</div>';
+    console.error(error);
+    box.innerHTML='<div class="empty">Approved schools could not be loaded.</div>';
     return;
   }
-
-  if(!data || data.length===0){
-    box.innerHTML=
-      '<div class="empty">No schools have been approved yet.</div>';
+  if(!data || !data.length){
+    box.innerHTML='<div class="empty">No schools have been approved yet.</div>';
     return;
   }
 
   box.innerHTML="";
-
   data.forEach(school=>{
     const card=document.createElement("div");
-    card.className="card";
-
+    card.className="card feature";
     const title=document.createElement("h3");
     title.textContent=school.name;
-
     card.append(title);
     box.append(card);
   });
@@ -660,70 +748,54 @@ async function loadDashboard(){
   if(!currentUser || !currentProfile) return;
 
   const box=document.getElementById("applicationList");
-
-  const {data,error}=await db
-    .from("course_applications")
+  const {data,error}=await db.from("course_applications")
     .select("id,status,created_at,courses(title)")
     .eq("student_id",currentUser.id)
     .order("created_at",{ascending:false});
 
   if(error){
-    box.innerHTML=
-      '<div class="empty">Applications could not be loaded.</div>';
+    console.error(error);
+    box.innerHTML='<div class="empty">Applications could not be loaded.</div>';
     return;
   }
 
-  if(!data || data.length===0){
-    box.innerHTML=
-      '<div class="empty">You have not applied for any courses yet.</div>';
+  const applications=data||[];
+  document.getElementById("applicationCount").textContent=applications.length;
+  document.getElementById("approvedCount").textContent=
+    applications.filter(a=>a.status==="approved").length;
+  document.getElementById("completedCount").textContent=
+    applications.filter(a=>a.status==="completed").length;
+
+  if(!applications.length){
+    box.innerHTML='<div class="empty">You have not applied for any courses yet.<br>Explore the course catalogue to get started.</div>';
     return;
   }
 
   box.innerHTML="";
-
-  data.forEach(application=>{
+  applications.forEach(application=>{
     const card=document.createElement("div");
     card.className="card";
-
     const title=document.createElement("h3");
-    title.textContent=
-      application.courses?.title||"Course";
-
-    const p=document.createElement("p");
-    p.textContent="Status: "+application.status;
-
-    card.append(title,p);
+    title.textContent=application.courses?.title||"Course";
+    const state=document.createElement("span");
+    state.className="pill";
+    state.textContent=application.status||"pending";
+    card.append(title,state);
     box.append(card);
   });
 }
 
+/* These functions require protected Edge Functions to be deployed.
+   They deliberately do not grant privileges in browser code. */
 async function adminCall(name,body){
+  if(!db) throw new Error("Supabase is not connected.");
   const {data,error}=await db.functions.invoke(name,{body});
   if(error) throw error;
   return data;
 }
 
 async function createAdmin(){
-  const username=
-    document.getElementById("newAdminUsername").value.trim();
-
-  const password=
-    document.getElementById("newAdminPassword").value;
-
-  if(!username || password.length<16){
-    status("adminStatus",
-      "Enter a username and a password of at least 16 characters.");
-    return;
-  }
-
-  try{
-    await adminCall("admin-create-user",{username,password});
-    status("adminStatus","Administrator created.","ok");
-    loadAdmins();
-  }catch(error){
-    status("adminStatus",
-      error.message||"Secure administrator function is not configured.");
-  }
+  showStatus("adminStatus","Administrator creation requires the secure admin-create-user backend function.");
 }
 
 async function loadAdmins(){
@@ -731,47 +803,50 @@ async function loadAdmins(){
     const result=await adminCall("admin-list-users",{});
     const box=document.getElementById("adminList");
     box.innerHTML="";
-
     (result.users||[]).forEach(user=>{
       const item=document.createElement("div");
       item.className="card";
-
       const name=document.createElement("strong");
       name.textContent=user.username;
-
       const button=document.createElement("button");
-      button.textContent=
-        user.is_active===false?"Reactivate":"Deactivate";
-
-      button.onclick=()=>setAdminActive(
-        user.id,user.is_active===false
-      );
-
+      button.className="light";
+      button.textContent=user.is_active===false?"Reactivate":"Deactivate";
+      button.onclick=()=>setAdminActive(user.id,user.is_active===false);
       item.append(name,button);
       box.append(item);
     });
   }catch(error){
-    status("adminStatus",
-      error.message||"Secure administrator function is not configured.");
+    showStatus("adminStatus",error.message||"The secure admin-list-users function has not been deployed.");
   }
 }
 
 async function setAdminActive(userId,active){
   try{
-    await adminCall("admin-set-user-active",{
-      user_id:userId,
-      is_active:active
-    });
+    await adminCall("admin-set-user-active",{user_id:userId,is_active:active});
     await loadAdmins();
   }catch(error){
-    status("adminStatus",
-      error.message||"Administrator update failed.");
+    showStatus("adminStatus",error.message||"The secure administrator function is unavailable.");
   }
 }
 
-document.getElementById("year").textContent=
-  new Date().getFullYear();
+document.getElementById("year").textContent=new Date().getFullYear();
 
+async function restoreSession(){
+  if(!supabaseReady) return;
+  const {data,error}=await db.auth.getSession();
+  if(error || !data.session) return;
+
+  currentUser=data.session.user;
+  const profile=await loadProfile(currentUser);
+  if(profile){
+    setSignedIn(profile);
+  }else{
+    await db.auth.signOut();
+    currentUser=null;
+  }
+}
+
+restoreSession();
 loadCourses();
 loadSchools();
 </script>
