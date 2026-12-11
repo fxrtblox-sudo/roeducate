@@ -221,14 +221,165 @@ async function applyCourse(id){
  const {error}=await db.from("course_applications").insert({student_id:user.id,course_id:id,status:"pending"});
  if(error)notify(error.message);else notify("Application submitted.");
 }
-async function coursesTab(box){
- if(profile.role==="admin"){
-  box.innerHTML=`<div class="panel"><h3>Create a course</h3><form class="form" onsubmit="createCourse(event)">
-   <div class="field full"><label>Course title</label><input id="courseTitle" required maxlength="120"></div>
-   <div class="field full"><label>Description</label><textarea id="courseDescription"></textarea></div>
-   <div class="field"><label>Publish immediately?</label><select id="courseStatus"><option value="draft">Save as draft</option><option value="published">Publish</option></select></div>
-   <div class="field full"><button class="btn gold">Create course</button></div>
-  </form></div>`;
+-- Allow questions to store their answers separately.
+ALTER TABLE public.quiz_questions
+ALTER COLUMN correct_answer DROP NOT NULL;
+
+-- Course slide content.
+CREATE TABLE IF NOT EXISTS public.course_slides (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  course_id uuid NOT NULL REFERENCES public.courses(id) ON DELETE CASCADE,
+  title text NOT NULL,
+  content text NOT NULL DEFAULT '',
+  position integer NOT NULL DEFAULT 0,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.course_slides ENABLE ROW LEVEL SECURITY;
+
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON public.course_slides TO authenticated;
+
+DROP POLICY IF EXISTS "Published course slides readable"
+ON public.course_slides;
+
+CREATE POLICY "Published course slides readable"
+ON public.course_slides
+FOR SELECT TO authenticated
+USING (
+  public.roeducate_is_educator()
+  OR EXISTS (
+    SELECT 1 FROM public.courses c
+    WHERE c.id = course_slides.course_id
+    AND c.status = 'published'
+  )
+);
+
+DROP POLICY IF EXISTS "Educators manage course slides"
+ON public.course_slides;
+
+CREATE POLICY "Educators manage course slides"
+ON public.course_slides
+FOR ALL TO authenticated
+USING (public.roeducate_is_educator())
+WITH CHECK (public.roeducate_is_educator());
+
+-- Securely stored student quiz results.
+CREATE TABLE IF NOT EXISTS public.quiz_submissions (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  quiz_id uuid NOT NULL REFERENCES public.quizzes(id) ON DELETE CASCADE,
+  student_id uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
+  score integer NOT NULL,
+  correct_answers integer NOT NULL,
+  total_questions integer NOT NULL,
+  passed boolean NOT NULL,
+  submitted_at timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.quiz_submissions ENABLE ROW LEVEL SECURITY;
+
+GRANT SELECT ON public.quiz_submissions TO authenticated;
+
+DROP POLICY IF EXISTS "Students and educators read quiz results"
+ON public.quiz_submissions;
+
+CREATE POLICY "Students and educators read quiz results"
+ON public.quiz_submissions
+FOR SELECT TO authenticated
+USING (
+  student_id = (SELECT auth.uid())
+  OR public.roeducate_is_educator()
+);
+
+-- Students submit answers; the server calculates the score.
+CREATE OR REPLACE FUNCTION public.submit_roeducate_quiz(
+  p_quiz_id uuid,
+  p_answers jsonb
+)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_student uuid := auth.uid();
+  v_total integer;
+  v_correct integer;
+  v_score integer;
+  v_pass_mark integer;
+  v_passed boolean;
+BEGIN
+  IF v_student IS NULL THEN
+    RAISE EXCEPTION 'You must be signed in.';
+  END IF;
+
+  IF jsonb_typeof(p_answers) <> 'object' THEN
+    RAISE EXCEPTION 'Invalid answers.';
+  END IF;
+
+  SELECT z.pass_mark
+  INTO v_pass_mark
+  FROM public.quizzes z
+  WHERE z.id = p_quiz_id
+    AND z.is_published IS TRUE;
+
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Quiz not found or not published.';
+  END IF;
+
+  SELECT COUNT(*)
+  INTO v_total
+  FROM public.quiz_questions q
+  WHERE q.quiz_id = p_quiz_id;
+
+  IF v_total = 0 THEN
+    RAISE EXCEPTION 'This quiz has no questions.';
+  END IF;
+
+  SELECT COUNT(*)
+  INTO v_correct
+  FROM public.quiz_questions q
+  JOIN public.quiz_answer_keys k
+    ON k.question_id = q.id
+  WHERE q.quiz_id = p_quiz_id
+    AND p_answers ->> q.id::text IS NOT NULL
+    AND (p_answers ->> q.id::text) ~ '^[0-9]+$'
+    AND (p_answers ->> q.id::text)::integer = k.correct_option;
+
+  v_score := ROUND((v_correct::numeric / v_total) * 100);
+  v_passed := v_score >= COALESCE(v_pass_mark, 50);
+
+  INSERT INTO public.quiz_submissions (
+    quiz_id,
+    student_id,
+    score,
+    correct_answers,
+    total_questions,
+    passed
+  )
+  VALUES (
+    p_quiz_id,
+    v_student,
+    v_score,
+    v_correct,
+    v_total,
+    v_passed
+  );
+
+  RETURN jsonb_build_object(
+    'score', v_score,
+    'correct_answers', v_correct,
+    'total_questions', v_total,
+    'passed', v_passed
+  );
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.submit_roeducate_quiz(uuid, jsonb)
+FROM PUBLIC;
+
+GRANT EXECUTE ON FUNCTION public.submit_roeducate_quiz(uuid, jsonb)
+TO authenticated;
  }
  const {data,error}=await db.from("courses").select("id,title,description,status").order("title");
  if(error)throw error;
