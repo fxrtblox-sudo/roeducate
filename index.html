@@ -235,8 +235,32 @@ async function coursesTab(box){
  box.innerHTML+=data?.length?data.map(c=>`<div class="item"><span><b>${safe(c.title)}</b><br>${safe(c.description||"")}<br>${statusPill(c.status)}</span>${profile.role==="admin"?`<span><button class="btn light" onclick="toggleCourse('${c.id}','${c.status}')">${c.status==="published"?"Unpublish":"Publish"}</button> <button class="btn red" onclick="deleteCourse('${c.id}')">Delete</button></span>`:profile.role==="student"&&c.status==="published"?`<button class="btn gold" onclick="applyCourse('${c.id}')">Apply</button>`:""}</div>`).join(""):'<div class="empty">No courses created yet.</div>';
 }
 async function createCourse(e){
- e.preventDefault();const {error}=await db.from("courses").insert({title:$("courseTitle").value.trim(),description:$("courseDescription").value.trim(),status:$("courseStatus").value,created_by:user.id});
- if(error){notify(error.message);return}notify("Course created.");openTab("courses");
+ e.preventDefault();
+
+ if(!user || profile?.role !== "admin"){
+  notify("Only administrators can create courses.");
+  return;
+ }
+
+ const status = $("courseStatus").value;
+
+ const {data,error}=await db.from("courses").insert({
+  title:$("courseTitle").value.trim(),
+  description:$("courseDescription").value.trim(),
+  status:status,
+  published:status==="published",
+  created_by:user.id
+ }).select().single();
+
+ if(error){
+  notify("Course creation failed: "+error.message);
+  return;
+ }
+
+ notify("Course created successfully.");
+ await openTab("courses");
+ await loadPublic();
+}
 }
 async function toggleCourse(id,status){
  const {error}=await db.from("courses").update({status:status==="published"?"draft":"published"}).eq("id",id);
