@@ -263,8 +263,21 @@ async function createCourse(e){
 }
 }
 async function toggleCourse(id,status){
- const {error}=await db.from("courses").update({status:status==="published"?"draft":"published"}).eq("id",id);
- if(error)notify(error.message);else openTab("courses");
+ const newStatus=status==="published"?"draft":"published";
+
+ const {error}=await db.from("courses").update({
+  status:newStatus,
+  published:newStatus==="published"
+ }).eq("id",id);
+
+ if(error){
+  notify("Publishing failed: "+error.message);
+ }else{
+  notify("Course status updated.");
+  await openTab("courses");
+  await loadPublic();
+ }
+}
 }
 async function deleteCourse(id){
  if(!confirm("Delete this course and its linked course content?"))return;
