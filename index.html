@@ -127,7 +127,7 @@ let user=null,profile=null,authMode="login",tab="overview";
 
 const $=id=>document.getElementById(id);
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const emailFor=u=>u.trim().toLowerCase()+"@accounts.roeducate.invalid";
+const emailFor=u=>u.trim().toLowerCase()+"@roeducate.example";
 function go(id){$(id).scrollIntoView({behavior:"smooth",block:"start"})}
 function notify(s){$("toast").textContent=s;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3500)}
 function statusPill(s){return `<span class="pill">${safe(s)}</span>`}
