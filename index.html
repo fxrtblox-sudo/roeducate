@@ -246,7 +246,7 @@ async function openTab(t){
   else if(t==='students')box.innerHTML='<div class="empty">Student directory is not included in this version.</div>';
   else if(t==='school application')box.innerHTML='<div class="empty">School application form is not included in this version.</div>';
   else if(t==='schools')box.innerHTML='<div class="empty">School review is not included in this version.</div>';
-  else if(t==='administrator management')box.innerHTML='<div class="notice">Administrator management is handled separately by the protected admin-tools function.</div>';
+  else if(t==='administrator management')await administratorManagementTab(box);
  }catch(e){box.innerHTML=`<div class="empty">${esc(e.message)}</div>`}
 }
 
