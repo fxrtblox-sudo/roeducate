@@ -507,6 +507,126 @@ db.auth.onAuthStateChange((event,session)=>{
 });
 
 init();
+ 
+async function administratorManagementTab(box) {
+  box.innerHTML = `
+    <div class="panel">
+      <h3>Create administrator</h3>
+      <form class="form" onsubmit="createAdministrator(event)">
+        <div class="field">
+          <label>Username</label>
+          <input id="newAdminUsername" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+">
+        </div>
+        <div class="field">
+          <label>Discord username</label>
+          <input id="newAdminDiscord" required>
+        </div>
+        <div class="field full">
+          <label>Password (minimum 16 characters)</label>
+          <input id="newAdminPassword" type="password" required minlength="16">
+        </div>
+        <button type="submit">Create administrator</button>
+      </form>
+    </div>
+    <div class="panel">
+      <h3>Administrator accounts</h3>
+      <div id="adminAccountList">Loading administrators…</div>
+      <button type="button" onclick="loadAdministratorList()">Refresh list</button>
+    </div>
+  `;
+  await loadAdministratorList();
+}
+
+async function loadAdministratorList() {
+  const list = document.getElementById('adminAccountList');
+  if (!list) return;
+
+  list.textContent = 'Loading administrators…';
+
+  const { data, error } = await db.functions.invoke('admin-tools', {
+    body: { action: 'list' }
+  });
+
+  if (error) {
+    list.textContent = 'Could not load administrators: ' + error.message;
+    return;
+  }
+
+  if (data?.error) {
+    list.textContent = data.error;
+    return;
+  }
+
+  const users = data?.users || [];
+
+  if (!users.length) {
+    list.textContent = 'No administrator accounts found.';
+    return;
+  }
+
+  list.innerHTML = users.map(user => `
+    <div class="panel">
+      <p><b>${esc(user.username)}</b></p>
+      <p>Discord: ${esc(user.discord_username || 'Not supplied')}</p>
+      <p>Status: ${user.active ? 'Active' : 'Inactive'}</p>
+      <button type="button"
+        onclick="changeAdministratorStatus('${user.id}', ${!user.active})">
+        ${user.active ? 'Deactivate' : 'Activate'}
+      </button>
+    </div>
+  `).join('');
+}
+
+async function createAdministrator(event) {
+  event.preventDefault();
+
+  const username = document.getElementById('newAdminUsername').value.trim();
+  const discord = document.getElementById('newAdminDiscord').value.trim();
+  const password = document.getElementById('newAdminPassword').value;
+
+  const { data, error } = await db.functions.invoke('admin-tools', {
+    body: {
+      action: 'create',
+      username,
+      discord_username: discord,
+      password
+    }
+  });
+
+  if (error || data?.error) {
+    alert(data?.error || error.message);
+    return;
+  }
+
+  alert('Administrator account created successfully.');
+  event.target.reset();
+  await loadAdministratorList();
+}
+
+async function changeAdministratorStatus(userId, active) {
+  const action = active ? 'activate' : 'deactivate';
+
+  if (!confirm(`Are you sure you want to ${action} this administrator?`)) {
+    return;
+  }
+
+  const { data, error } = await db.functions.invoke('admin-tools', {
+    body: {
+      action: 'set-active',
+      user_id: userId,
+      active
+    }
+  });
+
+  if (error || data?.error) {
+    alert(data?.error || error.message);
+    return;
+  }
+
+  alert(`Administrator ${action}d successfully.`);
+  await loadAdministratorList();
+}
+
 </script>
 </body>
 </html>
