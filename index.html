@@ -1,43 +1,512 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RoEducate | Learn. Develop. Achieve.</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--navy:#101c35;--blue:#243c64;--gold:#e7b943;--bg:#f4f6fa;--ink:#19243a;--muted:#718096;--line:#e3e8ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,Arial}button,input,textarea,select{font:inherit}button{cursor:pointer}header{background:var(--navy);color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:850;font-size:21px}.brand small{display:block;font-size:10px;letter-spacing:2px;color:#cbd5e1}nav{display:flex;gap:6px;flex-wrap:wrap}nav button{background:transparent;color:white;border:0;padding:9px;border-radius:8px}main{max-width:1100px;margin:auto;padding:25px 16px 60px}.hero{background:linear-gradient(120deg,var(--navy),var(--blue));color:white;border-radius:18px;padding:36px}.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:10px 0}.hero p{color:#d5deeb;max-width:600px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;margin-top:14px}.muted{color:var(--muted)}.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--navy);color:white;font-weight:700}.gold{background:var(--gold);color:var(--navy)}.light{background:#edf1f6;color:var(--navy)}.red{background:#fff0f0;color:#a32d36}.tabs,.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab{background:white;border:1px solid var(--line);padding:9px 12px;border-radius:8px}.tab.active{background:var(--navy);color:white}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.full{grid-column:1/-1}label{font-size:13px;font-weight:700}input,textarea,select{width:100%;padding:10px;border:1px solid #d8dfe8;border-radius:8px;background:white}textarea{min-height:80px}.item{background:white;border:1px solid var(--line);border-radius:9px;padding:13px;margin:9px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.pill{font-size:11px;background:#edf1f6;padding:4px 8px;border-radius:20px}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed #c8d1dd;border-radius:10px}.hidden{display:none!important}.notice{background:#fff8e6;padding:12px;border-radius:8px;color:#705817;margin:12px 0}footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:11px 16px;border-radius:8px;max-width:90%}@media(max-width:700px){.grid,.form{grid-template-columns:1fr}.full{grid-column:auto}.hero{padding:25px}}
-</style></head>
+:root{--navy:#101c35;--blue:#243c64;--gold:#e7b943;--bg:#f4f6fa;--ink:#19243a;--muted:#718096;--line:#e3e8ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,Arial}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{background:var(--navy);color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:850;font-size:21px}
+.brand small{display:block;font-size:10px;letter-spacing:2px;color:#cbd5e1}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:transparent;color:white;border:0;padding:9px;border-radius:8px}
+main{max-width:1100px;margin:auto;padding:25px 16px 60px}
+.hero{background:linear-gradient(120deg,var(--navy),var(--blue));color:white;border-radius:18px;padding:36px}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:10px 0}
+.hero p{color:#d5deeb;max-width:600px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;margin-top:14px}
+.muted{color:var(--muted)}
+.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--navy);color:white;font-weight:700}
+.gold{background:var(--gold);color:var(--navy)}
+.light{background:#edf1f6;color:var(--navy)}
+.red{background:#fff0f0;color:#a32d36}
+.tabs,.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tab{background:white;border:1px solid var(--line);padding:9px 12px;border-radius:8px}
+.tab.active{background:var(--navy);color:white}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.full{grid-column:1/-1}
+label{font-size:13px;font-weight:700}
+input,textarea,select{width:100%;padding:10px;border:1px solid #d8dfe8;border-radius:8px;background:white}
+textarea{min-height:80px}
+.item{background:white;border:1px solid var(--line);border-radius:9px;padding:13px;margin:9px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{font-size:11px;background:#edf1f6;padding:4px 8px;border-radius:20px}
+.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed #c8d1dd;border-radius:10px}
+.hidden{display:none!important}
+.notice{background:#fff8e6;padding:12px;border-radius:8px;color:#705817;margin:12px 0}
+.question{background:white;border:1px solid var(--line);border-radius:10px;padding:15px;margin:12px 0}
+.option{display:block;padding:9px;margin:7px 0;background:#f4f6fa;border-radius:7px}
+.option input{width:auto;margin-right:8px}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:11px 16px;border-radius:8px;max-width:90%;z-index:20}
+@media(max-width:700px){.grid,.form{grid-template-columns:1fr}.full{grid-column:auto}.hero{padding:25px}}
+</style>
+</head>
 <body>
-<header><div class="brand">RoEducate<small>LEARN. DEVELOP. ACHIEVE.</small></div><nav><button onclick="go('home')">Home</button><button onclick="go('catalogue')">Courses</button><button id="signBtn" onclick="showAuth()">Sign in</button><button id="dashBtn" class="hidden" onclick="dashboard()">Dashboard</button><button id="outBtn" class="hidden" onclick="logout()">Sign out</button></nav></header>
+
+<header>
+<div class="brand">RoEducate<small>LEARN. DEVELOP. ACHIEVE.</small></div>
+<nav>
+<button onclick="go('home')">Home</button>
+<button onclick="go('catalogue')">Courses</button>
+<button id="signBtn" onclick="showAuth()">Sign in</button>
+<button id="dashBtn" class="hidden" onclick="dashboard()">Dashboard</button>
+<button id="outBtn" class="hidden" onclick="logout()">Sign out</button>
+</nav>
+</header>
+
 <main>
-<section id="home"><div class="hero"><div style="color:#e7b943;font-weight:800;letter-spacing:2px">EDUCATION · TRAINING · PROGRESS</div><h1>Learn new skills.<br>Achieve more.</h1><p>RoEducate brings students, educators and schools together through structured learning, training and development.</p><div class="actions"><button class="btn gold" onclick="showAuth(true)">Create an account</button><button class="btn" onclick="go('catalogue')">Explore courses</button></div></div><div class="grid"><article class="card"><h3>Students</h3><p class="muted">Apply for courses and follow your learning progress.</p></article><article class="card"><h3>Educators</h3><p class="muted">Create learning content and support students.</p></article><article class="card"><h3>Schools</h3><p class="muted">Join the RoEducate network.</p></article></div></section>
-<section id="auth" class="panel hidden"><h2 id="authTitle">Sign in</h2><div class="notice">Use your username and password. Public registrations create student accounts. Educator and school access must be approved.</div><form id="authForm" class="form" onsubmit="submitAuth(event)"><div class="field full"><label>Username</label><input id="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+"></div><div id="discordWrap" class="field full hidden"><label>Discord username</label><input id="discord"></div><div class="field"><label>Password</label><input id="password" type="password" required minlength="16"></div><div id="confirmWrap" class="field hidden"><label>Confirm password</label><input id="confirm" type="password" minlength="16"></div><div class="field full actions"><button id="authSubmit" class="btn gold">Sign in</button><button type="button" class="btn light" onclick="switchAuth()" id="authSwitch">Register instead</button></div></form><p id="authMsg"></p></section>
-<section id="dashboardSection" class="hidden"><h2 id="welcome">Dashboard</h2><p id="roleLabel" class="muted"></p><div id="tabs" class="tabs"></div><div id="dashContent"></div></section>
-<section id="catalogue"><h2>Course catalogue</h2><p class="muted">Courses published by RoEducate.</p><div id="publicCourses" class="grid"><div class="empty">Loading courses…</div></div></section>
-<section id="help" class="panel"><h2>Need help?</h2><p>Join the RoEducate Discord community for assistance.</p><a href="https://discord.gg/WyaezZr3yM" target="_blank" rel="noopener">Join RoEducate Discord</a><p>For further assistance, message <b>fxrtblox</b>.</p></section>
-</main><footer>RoEducate · Learn. Develop. Achieve.</footer><div id="toast" class="hidden"></div>
+<section id="home">
+<div class="hero">
+<div style="color:#e7b943;font-weight:800;letter-spacing:2px">EDUCATION · TRAINING · PROGRESS</div>
+<h1>Learn new skills.<br>Achieve more.</h1>
+<p>RoEducate brings students, educators and schools together through structured learning, training and development.</p>
+<div class="actions">
+<button class="btn gold" onclick="showAuth(true)">Create an account</button>
+<button class="btn" onclick="go('catalogue')">Explore courses</button>
+</div>
+</div>
+<div class="grid">
+<article class="card"><h3>Students</h3><p class="muted">Apply for courses and follow your learning progress.</p></article>
+<article class="card"><h3>Educators</h3><p class="muted">Create learning content and support students.</p></article>
+<article class="card"><h3>Schools</h3><p class="muted">Join the RoEducate network.</p></article>
+</div>
+</section>
+
+<section id="auth" class="panel hidden">
+<h2 id="authTitle">Sign in</h2>
+<div class="notice">Use your username and password. Public registrations create student accounts. Educator and school access must be approved.</div>
+<form id="authForm" class="form" onsubmit="submitAuth(event)">
+<div class="field full"><label>Username</label><input id="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+"></div>
+<div id="discordWrap" class="field full hidden"><label>Discord username</label><input id="discord"></div>
+<div class="field"><label>Password</label><input id="password" type="password" required minlength="16"></div>
+<div id="confirmWrap" class="field hidden"><label>Confirm password</label><input id="confirm" type="password" minlength="16"></div>
+<div class="field full actions">
+<button id="authSubmit" class="btn gold">Sign in</button>
+<button type="button" class="btn light" onclick="switchAuth()" id="authSwitch">Register instead</button>
+</div>
+</form>
+<p id="authMsg"></p>
+</section>
+
+<section id="dashboardSection" class="hidden">
+<h2 id="welcome">Dashboard</h2>
+<p id="roleLabel" class="muted"></p>
+<div id="tabs" class="tabs"></div>
+<div id="dashContent"></div>
+</section>
+
+<section id="catalogue">
+<h2>Course catalogue</h2>
+<p class="muted">Courses published by RoEducate.</p>
+<div id="publicCourses" class="grid"><div class="empty">Loading courses…</div></div>
+</section>
+
+<section id="help" class="panel">
+<h2>Need help?</h2>
+<p>Join the RoEducate Discord community for assistance.</p>
+<a href="https://discord.gg/WyaezZr3yM" target="_blank" rel="noopener">Join RoEducate Discord</a>
+<p>For further assistance, message <b>fxrtblox</b>.</p>
+</section>
+</main>
+
+<footer>RoEducate · Learn. Develop. Achieve.</footer>
+<div id="toast" class="hidden"></div>
+
 <script>
 const SUPABASE_URL='https://wpknmlqumrtdtgprjdgu.supabase.co';
 const SUPABASE_KEY='sb_publishable_nXZRhJ1bN1oRYwU9wRyx7Q_hrh-vyZ3';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-let user=null,profile=null,mode='login',tab='overview';const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const emailFor=u=>u.trim().toLowerCase()+'@roeducate.example';
-function go(id){$(id).scrollIntoView({behavior:'smooth',block:'start'})}function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3000)}
-function showAuth(register=false){mode=register?'register':'login';$('auth').classList.remove('hidden');$('authTitle').textContent=register?'Create an account':'Sign in';$('authSubmit').textContent=register?'Create account':'Sign in';$('authSwitch').textContent=register?'Already registered? Sign in':'Need an account? Register';$('discordWrap').classList.toggle('hidden',!register);$('confirmWrap').classList.toggle('hidden',!register);$('authMsg').textContent='';go('auth')}
-function switchAuth(){showAuth(mode!=='register')}function header(){ $('signBtn').classList.toggle('hidden',!!user);$('dashBtn').classList.toggle('hidden',!user);$('outBtn').classList.toggle('hidden',!user)}
-async function getProfile(){const {data,error}=await db.from('profiles').select('id,username,discord_username,role,is_active').eq('id',user.id).maybeSingle();if(error)throw error;if(!data)throw Error('Profile not found.');if(data.is_active===false)throw Error('This account is deactivated.');profile=data}
-async function submitAuth(e){e.preventDefault();$('authSubmit').disabled=true;$('authMsg').textContent='Please wait…';let username=$('username').value.trim(),password=$('password').value;try{if(!/^[A-Za-z0-9_]{3,24}$/.test(username))throw Error('Username must be 3–24 letters, numbers or underscores.');if(password.length<16)throw Error('Password must contain at least 16 characters.');if(mode==='register'){if(!$('discord').value.trim())throw Error('Enter your Discord username.');if(password!==$('confirm').value)throw Error('Passwords do not match.');const {error}=await db.auth.signUp({email:emailFor(username),password,options:{data:{username,discord_username:$('discord').value.trim()}}});if(error)throw error;$('authMsg').textContent='Account created. You can now sign in.';$('authMsg').style.color='green';showAuth();$('username').value=username;$('password').value=''}else{const {data,error}=await db.auth.signInWithPassword({email:emailFor(username),password});if(error)throw error;user=data.user;await getProfile();$('auth').classList.add('hidden');header();await dashboard();toast('Welcome to RoEducate.')}}catch(err){$('authMsg').textContent=err.message;$('authMsg').style.color='#b83b43'}finally{$('authSubmit').disabled=false}}
-async function logout(){await db.auth.signOut();user=null;profile=null;header();$('dashboardSection').classList.add('hidden');toast('Signed out.')}
-async function loadPublic(){const {data,error}=await db.from('courses').select('id,title,description,status').eq('status','published').order('title');$('publicCourses').innerHTML=error?`<div class="empty">Courses unavailable: ${esc(error.message)}</div>`:data?.length?data.map(c=>`<article class="card"><span class="pill">PUBLISHED COURSE</span><h3>${esc(c.title)}</h3><p>${esc(c.description||'No description supplied.')}</p>${user&&profile?.role==='student'?`<button class="btn gold" onclick="applyCourse('${c.id}')">Apply</button>`:''}</article>`).join(''):'<div class="empty">No courses have been published yet.</div>'}
-async function applyCourse(id){const {data:old}=await db.from('course_applications').select('id').eq('student_id',user.id).eq('course_id',id).maybeSingle();if(old){toast('You have already applied.');return}const {error}=await db.from('course_applications').insert({student_id:user.id,course_id:id,status:'pending'});toast(error?error.message:'Application submitted.')}
-async function dashboard(){if(!user||!profile)return;$('dashboardSection').classList.remove('hidden');$('welcome').textContent='Welcome, '+profile.username;$('roleLabel').textContent=profile.role.replaceAll('_',' ')+' workspace';const roles={student:['overview','courses','my applications','my results','school application'],educator:['overview','students','applications','results'],school_representative:['overview','school application','students'],admin:['overview','courses','applications','schools','students','results','administrator management']};let allowed=roles[profile.role]||['overview'];if(!allowed.includes(tab))tab='overview';$('tabs').innerHTML=allowed.map(t=>`<button class="tab ${t===tab?'active':''}" onclick="openTab('${t}')">${t.replace(/^./,x=>x.toUpperCase())}</button>`).join('');await openTab(tab)}
-async function openTab(t){tab=t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.textContent.toLowerCase()===t));let box=$('dashContent');box.innerHTML='<div class="empty">Loading…</div>';try{if(t==='overview')box.innerHTML=`<div class="panel"><h3>Account details</h3><p><b>Username:</b> ${esc(profile.username)}</p><p><b>Discord:</b> ${esc(profile.discord_username||'Not supplied')}</p><p><b>Role:</b> ${esc(profile.role)}</p></div>`;else if(t==='courses')await coursesTab(box);else if(t==='my applications')await myApplications(box);else if(t==='my results'||t==='results')await resultsTab(box);else if(t==='applications')await adminApplications(box);else if(t==='students')box.innerHTML='<div class="empty">Student directory is not included in this recovery version.</div>';else if(t==='school application')box.innerHTML='<div class="empty">School application form is not included in this recovery version.</div>';else if(t==='schools')box.innerHTML='<div class="empty">School review is not included in this recovery version.</div>';else if(t==='administrator management')box.innerHTML='<div class="notice">Administrator management is handled separately by the protected admin-tools function.</div>'}catch(e){box.innerHTML=`<div class="empty">${esc(e.message)}</div>`}}
-async function coursesTab(box){if(profile.role==='admin')box.innerHTML=`<div class="panel"><h3>Create a course</h3><form class="form" onsubmit="createCourse(event)"><div class="field full"><label>Course title</label><input id="courseTitle" required maxlength="120"></div><div class="field full"><label>Description</label><textarea id="courseDescription"></textarea></div><div class="field"><label>Course status</label><select id="courseStatus"><option value="draft">Save as draft</option><option value="published">Publish</option></select></div><div class="field full"><button class="btn gold">Create course</button></div></form></div>`;const {data,error}=await db.from('courses').select('id,title,description,status').order('title');if(error)throw error;box.innerHTML+=data?.length?data.map(c=>`<div class="item"><span><b>${esc(c.title)}</b><br>${esc(c.description||'')}<br><span class="pill">${esc(c.status)}</span></span>${profile.role==='admin'?`<span><button class="btn light" onclick="toggleCourse('${c.id}','${c.status}')">${c.status==='published'?'Unpublish':'Publish'}</button> <button class="btn red" onclick="deleteCourse('${c.id}')">Delete</button></span>`:profile.role==='student'&&c.status==='published'?`<button class="btn gold" onclick="applyCourse('${c.id}')">Apply</button>`:''}</div>`).join(''):'<div class="empty">No courses created yet.</div>'}
-async function createCourse(e){e.preventDefault();if(profile?.role!=='admin'){toast('Only administrators can create courses.');return}let status=$('courseStatus').value;const {error}=await db.from('courses').insert({title:$('courseTitle').value.trim(),description:$('courseDescription').value.trim(),status,published:status==='published',created_by:user.id});if(error){toast('Course creation failed: '+error.message);return}toast('Course created.');await openTab('courses');await loadPublic()}
-async function toggleCourse(id,status){let next=status==='published'?'draft':'published';const {error}=await db.from('courses').update({status:next,published:next==='published'}).eq('id',id);if(error)toast(error.message);else{toast('Course status updated.');await openTab('courses');await loadPublic()}}
-async function deleteCourse(id){if(!confirm('Delete this course?'))return;const {error}=await db.from('courses').delete().eq('id',id);if(error)toast(error.message);else{toast('Course deleted.');await openTab('courses');await loadPublic()}}
-async function myApplications(box){const {data,error}=await db.from('course_applications').select('id,course_id,status,created_at').eq('student_id',user.id).order('created_at',{ascending:false});if(error)throw error;if(!data?.length){box.innerHTML='<div class="empty">You have not applied for a course yet.</div>';return}const ids=data.map(x=>x.course_id);const {data:cs}=await db.from('courses').select('id,title').in('id',ids);let names=Object.fromEntries((cs||[]).map(x=>[x.id,x.title]));box.innerHTML=data.map(x=>`<div class="item"><b>${esc(names[x.course_id]||'Course')}</b><span class="pill">${esc(x.status)}</span></div>`).join('')}
-async function adminApplications(box){const {data,error}=await db.from('course_applications').select('id,student_id,course_id,status').order('created_at',{ascending:false});if(error)throw error;if(!data?.length){box.innerHTML='<div class="empty">No course applications.</div>';return}const ids=[...new Set(data.map(x=>x.course_id))];const {data:cs}=await db.from('courses').select('id,title').in('id',ids);let names=Object.fromEntries((cs||[]).map(x=>[x.id,x.title]));box.innerHTML=data.map(a=>`<div class="item"><span><b>${esc(names[a.course_id]||'Course')}</b><br><small>${esc(a.student_id)}</small><br>${esc(a.status)}</span><span><button class="btn gold" onclick="reviewApplication('${a.id}','approved')">Approve</button> <button class="btn red" onclick="reviewApplication('${a.id}','rejected')">Reject</button></span></div>`).join('')}
-async function reviewApplication(id,status){const {error}=await db.from('course_applications').update({status}).eq('id',id);if(error)toast(error.message);else{toast('Application updated.');await openTab('applications')}}
-async function resultsTab(box){let q=db.from('course_results').select('id,student_id,course_id,score,passed,created_at').order('created_at',{ascending:false}).limit(100);if(profile.role==='student')q=q.eq('student_id',user.id);const {data,error}=await q;if(error)throw error;if(!data?.length){box.innerHTML='<div class="empty">No results recorded yet.</div>';return}box.innerHTML=data.map(r=>`<div class="item"><span><b>Score: ${Number(r.score)}%</b><br><small>${esc(r.student_id)}</small></span><span class="pill">${r.passed?'Passed':'Not passed'}</span></div>`).join('')}
-async function init(){const {data}=await db.auth.getSession();user=data.session?.user||null;if(user){try{await getProfile()}catch(e){await db.auth.signOut();user=null;toast(e.message)}}header();await loadPublic();if(user)await dashboard()}db.auth.onAuthStateChange((event,session)=>{user=session?.user||null;profile=null;header();if(user)setTimeout(async()=>{try{await getProfile();await dashboard()}catch(e){toast(e.message)}},0);else $('dashboardSection').classList.add('hidden')});init();
-</script></body></html>
+
+let user=null,profile=null,mode='login',tab='overview';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const emailFor=u=>u.trim().toLowerCase()+'@roeducate.example';
+
+function go(id){$(id).scrollIntoView({behavior:'smooth',block:'start'})}
+function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3000)}
+function showAuth(register=false){
+ mode=register?'register':'login';
+ $('auth').classList.remove('hidden');
+ $('authTitle').textContent=register?'Create an account':'Sign in';
+ $('authSubmit').textContent=register?'Create account':'Sign in';
+ $('authSwitch').textContent=register?'Already registered? Sign in':'Register instead';
+ $('discordWrap').classList.toggle('hidden',!register);
+ $('confirmWrap').classList.toggle('hidden',!register);
+ $('authMsg').textContent='';
+ go('auth');
+}
+function switchAuth(){showAuth(mode!=='register')}
+function header(){
+ $('signBtn').classList.toggle('hidden',!!user);
+ $('dashBtn').classList.toggle('hidden',!user);
+ $('outBtn').classList.toggle('hidden',!user);
+}
+
+async function getProfile(){
+ const {data,error}=await db.from('profiles').select('id,username,discord_username,role,is_active').eq('id',user.id).maybeSingle();
+ if(error)throw error;
+ if(!data)throw Error('Profile not found.');
+ if(data.is_active===false)throw Error('This account is deactivated.');
+ profile=data;
+}
+
+async function submitAuth(e){
+ e.preventDefault();
+ $('authSubmit').disabled=true;
+ $('authMsg').textContent='Please wait…';
+ let username=$('username').value.trim(),password=$('password').value;
+ try{
+  if(!/^[A-Za-z0-9_]{3,24}$/.test(username))throw Error('Username must be 3–24 letters, numbers or underscores.');
+  if(password.length<16)throw Error('Password must contain at least 16 characters.');
+  if(mode==='register'){
+   if(!$('discord').value.trim())throw Error('Enter your Discord username.');
+   if(password!==$('confirm').value)throw Error('Passwords do not match.');
+   const {error}=await db.auth.signUp({email:emailFor(username),password,options:{data:{username,discord_username:$('discord').value.trim()}}});
+   if(error)throw error;
+   $('authMsg').textContent='Account created. You can now sign in.';
+   $('authMsg').style.color='green';
+   showAuth();
+   $('username').value=username;
+   $('password').value='';
+  }else{
+   const {data,error}=await db.auth.signInWithPassword({email:emailFor(username),password});
+   if(error)throw error;
+   user=data.user;
+   await getProfile();
+   $('auth').classList.add('hidden');
+   header();
+   await dashboard();
+   toast('Welcome to RoEducate.');
+  }
+ }catch(err){
+  $('authMsg').textContent=err.message;
+  $('authMsg').style.color='#b83b43';
+ }finally{$('authSubmit').disabled=false}
+}
+
+async function logout(){
+ await db.auth.signOut();
+ user=null;profile=null;
+ header();
+ $('dashboardSection').classList.add('hidden');
+ toast('Signed out.');
+}
+
+async function loadPublic(){
+ const {data,error}=await db.from('courses').select('id,title,description,status').eq('status','published').order('title');
+ $('publicCourses').innerHTML=error?`<div class="empty">Courses unavailable: ${esc(error.message)}</div>`:
+ data?.length?data.map(c=>`<article class="card"><span class="pill">PUBLISHED COURSE</span><h3>${esc(c.title)}</h3><p>${esc(c.description||'No description supplied.')}</p>${user&&profile?.role==='student'?`<button class="btn gold" onclick="applyCourse('${c.id}')">Apply</button>`:''}</article>`).join(''):
+ '<div class="empty">No courses have been published yet.</div>';
+}
+
+async function applyCourse(id){
+ const {data:old}=await db.from('course_applications').select('id').eq('student_id',user.id).eq('course_id',id).maybeSingle();
+ if(old){toast('You have already applied.');return}
+ const {error}=await db.from('course_applications').insert({student_id:user.id,course_id:id,status:'pending'});
+ toast(error?error.message:'Application submitted.');
+}
+
+async function dashboard(){
+ if(!user||!profile)return;
+ $('dashboardSection').classList.remove('hidden');
+ $('welcome').textContent='Welcome, '+profile.username;
+ $('roleLabel').textContent=profile.role.replaceAll('_',' ')+' workspace';
+
+ const roles={
+  student:['overview','courses','my applications','my results','school application'],
+  educator:['overview','courses','students','applications','results'],
+  school_representative:['overview','school application','students'],
+  admin:['overview','courses','applications','schools','students','results','administrator management']
+ };
+ let allowed=roles[profile.role]||['overview'];
+ if(!allowed.includes(tab))tab='overview';
+ $('tabs').innerHTML=allowed.map(t=>`<button class="tab ${t===tab?'active':''}" onclick="openTab('${t}')">${t.replace(/^./,x=>x.toUpperCase())}</button>`).join('');
+ await openTab(tab);
+}
+
+async function openTab(t){
+ tab=t;
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.textContent.toLowerCase()===t));
+ let box=$('dashContent');
+ box.innerHTML='<div class="empty">Loading…</div>';
+ try{
+  if(t==='overview')box.innerHTML=`<div class="panel"><h3>Account details</h3><p><b>Username:</b> ${esc(profile.username)}</p><p><b>Discord:</b> ${esc(profile.discord_username||'Not supplied')}</p><p><b>Role:</b> ${esc(profile.role)}</p></div>`;
+  else if(t==='courses')await coursesTab(box);
+  else if(t==='my applications')await myApplications(box);
+  else if(t==='my results'||t==='results')await resultsTab(box);
+  else if(t==='applications')await adminApplications(box);
+  else if(t==='students')box.innerHTML='<div class="empty">Student directory is not included in this version.</div>';
+  else if(t==='school application')box.innerHTML='<div class="empty">School application form is not included in this version.</div>';
+  else if(t==='schools')box.innerHTML='<div class="empty">School review is not included in this version.</div>';
+  else if(t==='administrator management')box.innerHTML='<div class="notice">Administrator management is handled separately by the protected admin-tools function.</div>';
+ }catch(e){box.innerHTML=`<div class="empty">${esc(e.message)}</div>`}
+}
+
+/* COURSE MANAGEMENT AND QUIZ BUILDER */
+
+async function coursesTab(box){
+ if(profile.role==='admin'){
+  box.innerHTML=`<div class="panel"><h3>Create a course</h3>
+  <form class="form" onsubmit="createCourse(event)">
+  <div class="field full"><label>Course title</label><input id="courseTitle" required maxlength="120"></div>
+  <div class="field full"><label>Description</label><textarea id="courseDescription"></textarea></div>
+  <div class="field"><label>Course status</label><select id="courseStatus"><option value="draft">Save as draft</option><option value="published">Publish</option></select></div>
+  <div class="field full"><button class="btn gold">Create course</button></div>
+  </form></div>`;
+ }
+ const {data,error}=await db.from('courses').select('id,title,description,status').order('title');
+ if(error)throw error;
+
+ const {data:quizData,error:quizError}=await db.from('quizzes').select('id,course_id,title,description,pass_mark,is_published').eq('is_published',true);
+ if(quizError&&profile.role==='student')throw quizError;
+
+ box.innerHTML+=data?.length?data.map(c=>{
+  const quizzes=(quizData||[]).filter(q=>q.course_id===c.id);
+  return `<div class="item">
+   <span><b>${esc(c.title)}</b><br>${esc(c.description||'')}<br><span class="pill">${esc(c.status)}</span></span>
+   <span>
+   ${profile.role==='admin'?`<button class="btn light" onclick="toggleCourse('${c.id}','${c.status}')">${c.status==='published'?'Unpublish':'Publish'}</button> <button class="btn red" onclick="deleteCourse('${c.id}')">Delete</button>`:''}
+   ${['admin','educator'].includes(profile.role)?`<button class="btn gold" onclick="manageQuizzes('${c.id}')">Manage quizzes</button>`:''}
+   ${profile.role==='student'&&c.status==='published'?`<button class="btn gold" onclick="applyCourse('${c.id}')">Apply</button>`:''}
+   </span>
+  </div>
+  ${profile.role==='student'&&quizzes.length?`<div class="panel"><b>Quizzes for ${esc(c.title)}</b>${quizzes.map(q=>`<div class="item"><span><b>${esc(q.title)}</b><br><small>Pass mark: ${Number(q.pass_mark)}%</small></span><button class="btn gold" onclick="takeQuiz('${q.id}')">Take quiz</button></div>`).join('')}</div>`:''}`;
+ }).join(''):'<div class="empty">No courses created yet.</div>';
+}
+
+async function createCourse(e){
+ e.preventDefault();
+ if(profile?.role!=='admin'){toast('Only administrators can create courses.');return}
+ let status=$('courseStatus').value;
+ const {error}=await db.from('courses').insert({
+  title:$('courseTitle').value.trim(),
+  description:$('courseDescription').value.trim(),
+  status,
+  published:status==='published',
+  created_by:user.id
+ });
+ if(error){toast('Course creation failed: '+error.message);return}
+ toast('Course created.');
+ await openTab('courses');
+ await loadPublic();
+}
+
+async function toggleCourse(id,status){
+ let next=status==='published'?'draft':'published';
+ const {error}=await db.from('courses').update({status:next,published:next==='published'}).eq('id',id);
+ if(error)toast(error.message);
+ else{toast('Course status updated.');await openTab('courses');await loadPublic()}
+}
+
+async function deleteCourse(id){
+ if(!confirm('Delete this course?'))return;
+ const {error}=await db.from('courses').delete().eq('id',id);
+ if(error)toast(error.message);
+ else{toast('Course deleted.');await openTab('courses');await loadPublic()}
+}
+
+async function manageQuizzes(courseId){
+ const box=$('dashContent');
+ box.innerHTML='<div class="empty">Loading quizzes…</div>';
+ const {data:course,error:courseError}=await db.from('courses').select('id,title').eq('id',courseId).single();
+ if(courseError)throw courseError;
+ const {data,error}=await db.from('quizzes').select('id,title,description,pass_mark,is_published').eq('course_id',courseId).order('created_at');
+ if(error){box.innerHTML=`<div class="empty">${esc(error.message)}</div>`;return}
+
+ box.innerHTML=`
+ <button class="btn light" onclick="openTab('courses')">← Back to courses</button>
+ <div class="panel"><h3>Quiz Builder: ${esc(course.title)}</h3>
+ <form class="form" onsubmit="createQuiz(event,'${courseId}')">
+ <div class="field full"><label>Quiz title</label><input id="newQuizTitle" required maxlength="120"></div>
+ <div class="field full"><label>Description</label><textarea id="newQuizDescription"></textarea></div>
+ <div class="field"><label>Pass mark (%)</label><input id="newQuizPass" type="number" min="1" max="100" value="50" required></div>
+ <div class="field full"><button class="btn gold">Create quiz</button></div>
+ </form></div>
+ <h3>Existing quizzes</h3>
+ ${data?.length?data.map(q=>`<div class="item"><span><b>${esc(q.title)}</b><br><small>Pass mark: ${Number(q.pass_mark)}% · ${q.is_published?'Published':'Draft'}</small></span><span><button class="btn light" onclick="editQuiz('${q.id}')">Edit questions</button> <button class="btn ${q.is_published?'red':'gold'}" onclick="publishQuiz('${q.id}',${!q.is_published})">${q.is_published?'Unpublish':'Publish'}</button></span></div>`).join(''):'<div class="empty">No quizzes created for this course yet.</div>'}`;
+}
+
+async function createQuiz(e,courseId){
+ e.preventDefault();
+ const title=$('newQuizTitle').value.trim();
+ const description=$('newQuizDescription').value.trim();
+ const pass_mark=Number($('newQuizPass').value);
+ if(!title||pass_mark<1||pass_mark>100){toast('Check the quiz details.');return}
+ const {error}=await db.from('quizzes').insert({
+  course_id:courseId,title,description,pass_mark,is_published:false
+ });
+ if(error){toast('Could not create quiz: '+error.message);return}
+ toast('Quiz created.');
+ await manageQuizzes(courseId);
+}
+
+async function editQuiz(quizId){
+ const box=$('dashContent');
+ const {data:quiz,error}=await db.from('quizzes').select('id,course_id,title,description,is_published').eq('id',quizId).single();
+ if(error){toast(error.message);return}
+ const {data:questions,error:qError}=await db.from('quiz_questions').select('id,question').eq('quiz_id',quizId).order('created_at');
+ if(qError){toast(qError.message);return}
+ box.innerHTML=`
+ <button class="btn light" onclick="manageQuizzes('${quiz.course_id}')">← Back to quizzes</button>
+ <div class="panel"><h3>${esc(quiz.title)}</h3>
+ ${quiz.is_published?'<div class="notice">Unpublish this quiz before adding more questions.</div>':`
+ <h3>Add a question</h3>
+ <form class="form" onsubmit="saveQuizQuestion(event,'${quizId}')">
+ <div class="field full"><label>Question</label><textarea id="questionText" required></textarea></div>
+ <div class="field"><label>Option 1</label><input id="option0" required></div>
+ <div class="field"><label>Option 2</label><input id="option1" required></div>
+ <div class="field"><label>Option 3</label><input id="option2" required></div>
+ <div class="field"><label>Option 4</label><input id="option3" required></div>
+ <div class="field full"><label>Correct answer</label><select id="correctOption"><option value="0">Option 1</option><option value="1">Option 2</option><option value="2">Option 3</option><option value="3">Option 4</option></select></div>
+ <div class="field full"><button class="btn gold">Save question</button></div>
+ </form>`}
+ </div>
+ <h3>Questions (${questions?.length||0})</h3>
+ ${questions?.length?questions.map((q,i)=>`<div class="item"><span><b>Question ${i+1}:</b> ${esc(q.question)}</span></div>`).join(''):'<div class="empty">No questions added yet.</div>'}`;
+}
+
+async function saveQuizQuestion(e,quizId){
+ e.preventDefault();
+ const question=$('questionText').value.trim();
+ const options=[0,1,2,3].map(i=>$('option'+i).value.trim());
+ const correct=Number($('correctOption').value);
+ if(!question||options.some(x=>!x)){toast('Complete the question and all four options.');return}
+ const {error}=await db.rpc('save_roeducate_quiz_question',{
+  p_quiz_id:quizId,
+  p_question:question,
+  p_options:options,
+  p_correct_option:correct
+ });
+ if(error){toast('Could not save question: '+error.message);return}
+ toast('Question saved.');
+ await editQuiz(quizId);
+}
+
+async function publishQuiz(quizId,publish){
+ if(publish){
+  const {count,error:countError}=await db.from('quiz_questions').select('id',{count:'exact',head:true}).eq('quiz_id',quizId);
+  if(countError){toast(countError.message);return}
+  if(!count){toast('Add at least one question before publishing.');return}
+ }
+ const {error}=await db.from('quizzes').update({is_published:publish}).eq('id',quizId);
+ if(error){toast(error.message);return}
+ toast(publish?'Quiz published.':'Quiz unpublished.');
+ await openTab('courses');
+}
+
+async function takeQuiz(quizId){
+ const box=$('dashContent');
+ box.innerHTML='<div class="empty">Loading quiz…</div>';
+ const {data:quiz,error:quizError}=await db.from('quizzes').select('id,title,description,pass_mark').eq('id',quizId).eq('is_published',true).single();
+ if(quizError){box.innerHTML=`<div class="empty">${esc(quizError.message)}</div>`;return}
+ const {data:questions,error}=await db.rpc('get_published_quiz_questions',{p_quiz_id:quizId});
+ if(error){box.innerHTML=`<div class="empty">${esc(error.message)}</div>`;return}
+ if(!questions?.length){box.innerHTML='<div class="empty">This quiz has no questions yet.</div>';return}
+ box.innerHTML=`
+ <button class="btn light" onclick="openTab('courses')">← Back to courses</button>
+ <div class="panel"><h2>${esc(quiz.title)}</h2><p>${esc(quiz.description||'')}</p><p class="muted">Pass mark: ${Number(quiz.pass_mark)}%</p>
+ <form onsubmit="submitQuiz(event,'${quizId}')">
+ ${questions.map((q,i)=>`<div class="question"><b>${i+1}. ${esc(q.question)}</b>
+ ${(q.options||[]).map((option,j)=>`<label class="option"><input type="radio" name="answer_${q.id}" value="${j}" required> ${esc(option)}</label>`).join('')}
+ </div>`).join('')}
+ <button class="btn gold">Submit quiz</button>
+ </form></div>`;
+}
+
+async function submitQuiz(e,quizId){
+ e.preventDefault();
+ const form=new FormData(e.target);
+ const answers={};
+ for(const [key,value] of form.entries()){
+  if(key.startsWith('answer_'))answers[key.slice(7)]=Number(value);
+ }
+ const {data,error}=await db.rpc('submit_roeducate_quiz',{
+  p_quiz_id:quizId,
+  p_answers:answers
+ });
+ if(error){toast('Could not submit quiz: '+error.message);return}
+ const result=typeof data==='string'?JSON.parse(data):data;
+ $('dashContent').innerHTML=`
+ <div class="panel">
+ <h2>Quiz completed</h2>
+ <h1>${Number(result.score)}%</h1>
+ <p>You got ${Number(result.correct_answers)} out of ${Number(result.total_questions)} questions correct.</p>
+ <p><span class="pill">${result.passed?'Passed':'Not passed'}</span></p>
+ <button class="btn gold" onclick="openTab('courses')">Return to courses</button>
+ </div>`;
+}
+
+/* APPLICATIONS AND RESULTS */
+
+async function myApplications(box){
+ const {data,error}=await db.from('course_applications').select('id,course_id,status,created_at').eq('student_id',user.id).order('created_at',{ascending:false});
+ if(error)throw error;
+ if(!data?.length){box.innerHTML='<div class="empty">You have not applied for a course yet.</div>';return}
+ const ids=data.map(x=>x.course_id);
+ const {data:cs}=await db.from('courses').select('id,title').in('id',ids);
+ let names=Object.fromEntries((cs||[]).map(x=>[x.id,x.title]));
+ box.innerHTML=data.map(x=>`<div class="item"><b>${esc(names[x.course_id]||'Course')}</b><span class="pill">${esc(x.status)}</span></div>`).join('');
+}
+
+async function adminApplications(box){
+ const {data,error}=await db.from('course_applications').select('id,student_id,course_id,status').order('created_at',{ascending:false});
+ if(error)throw error;
+ if(!data?.length){box.innerHTML='<div class="empty">No course applications.</div>';return}
+ const ids=[...new Set(data.map(x=>x.course_id))];
+ const {data:cs}=await db.from('courses').select('id,title').in('id',ids);
+ let names=Object.fromEntries((cs||[]).map(x=>[x.id,x.title]));
+ box.innerHTML=data.map(a=>`<div class="item"><span><b>${esc(names[a.course_id]||'Course')}</b><br><small>${esc(a.student_id)}</small><br>${esc(a.status)}</span><span><button class="btn gold" onclick="reviewApplication('${a.id}','approved')">Approve</button> <button class="btn red" onclick="reviewApplication('${a.id}','rejected')">Reject</button></span></div>`).join('');
+}
+
+async function reviewApplication(id,status){
+ const {error}=await db.from('course_applications').update({status}).eq('id',id);
+ if(error)toast(error.message);
+ else{toast('Application updated.');await openTab('applications')}
+}
+
+async function resultsTab(box){
+ let q=db.from('course_results').select('id,student_id,course_id,score,passed,created_at').order('created_at',{ascending:false}).limit(100);
+ if(profile.role==='student')q=q.eq('student_id',user.id);
+ const {data,error}=await q;
+ if(error)throw error;
+ if(!data?.length){box.innerHTML='<div class="empty">No results recorded yet.</div>';return}
+ box.innerHTML=data.map(r=>`<div class="item"><span><b>Score: ${Number(r.score)}%</b><br><small>${esc(r.student_id)}</small></span><span class="pill">${r.passed?'Passed':'Not passed'}</span></div>`).join('');
+}
+
+/* STARTUP */
+
+async function init(){
+ const {data}=await db.auth.getSession();
+ user=data.session?.user||null;
+ if(user){
+  try{await getProfile()}
+  catch(e){await db.auth.signOut();user=null;toast(e.message)}
+ }
+ header();
+ await loadPublic();
+ if(user)await dashboard();
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+ user=session?.user||null;
+ profile=null;
+ header();
+ if(user)setTimeout(async()=>{
+  try{await getProfile();await dashboard()}
+  catch(e){toast(e.message)}
+ },0);
+ else $('dashboardSection').classList.add('hidden');
+});
+
+init();
+</script>
+</body>
+</html>
