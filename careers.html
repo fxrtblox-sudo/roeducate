@@ -4,374 +4,431 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080e1d">
-<title>RoEducate Careers</title>
+<title>RoEducate Careers | Learn. Develop. Achieve.</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#080e1d;--panel:#101a2d;--panel2:#14213a;--line:#263653;--text:#f5f7fc;--muted:#aab6ca;--blue:#7898ff;--gold:#e7b943;--red:#ff737d;--green:#62d6a5}
+:root{--navy:#070d1b;--blue:#111d36;--gold:#7898ff;--bg:#080e1d;--ink:#f1f5ff;--muted:#a4afc4;--line:#26334d;--red:#e16c7a;--green:#52c990}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 75% -15%,#1d3157 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-a{color:var(--blue)}
+body{margin:0;background:#080e1d;color:#f1f5ff;background-image:radial-gradient(ellipse at 50% 18%,#1a2a4a 0%,#0a1122 46%,#070c18 100%);font:15px/1.55 Inter,system-ui,Arial}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-.wrap{width:min(1120px,92%);margin:auto}
-.top{position:sticky;top:0;z-index:5;background:#080e1deF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{font-weight:900;letter-spacing:.04em;font-size:19px}
-.brand span{color:var(--blue)}
-.links{display:flex;gap:8px;flex-wrap:wrap}
-.links a,.nav button{color:var(--muted);text-decoration:none;padding:9px 12px;border:0;background:none;border-radius:9px}
-.links a:hover,.nav button:hover{background:var(--panel2);color:white}
-.hero{padding:82px 0 58px;display:grid;grid-template-columns:1.25fr .75fr;gap:38px;align-items:center}
-.eyebrow{color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:.15em;font-size:11px}
-.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.03;letter-spacing:-.045em;margin:14px 0}
-.hero p{max-width:620px;color:var(--muted);font-size:17px}
-.hero-art{min-height:265px;border:1px solid #344a75;border-radius:24px;background:linear-gradient(145deg,#172847,#0e1729 65%);display:grid;place-items:center;position:relative;overflow:hidden}
-.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #7898ff35;border-radius:50%;width:290px;height:290px}
-.hero-art:after{width:390px;height:390px}
-.hero-art strong{font-size:150px;color:#7898ff;line-height:1;text-shadow:0 15px 50px #7898ff45}
-.hero-art small{position:absolute;bottom:24px;letter-spacing:.2em;color:#bdc9e0;font-size:10px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-.btn{border:1px solid var(--line);background:var(--panel2);color:white;border-radius:10px;padding:11px 16px;font-weight:750}
-.btn.primary{background:var(--blue);border-color:var(--blue);color:#081020}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:#171306}
-.btn.danger{border-color:#713b48;color:#ff9ca4}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.section{padding:36px 0 56px}
-.section h2{font-size:29px;letter-spacing:-.03em;margin:7px 0}
-.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
-.card,.panel{background:linear-gradient(155deg,#121e33,#0e1728);border:1px solid var(--line);border-radius:16px;padding:21px}
-.card h3{margin:5px 0 8px}
-.tag{display:inline-block;color:#c5d2ff;background:#7898ff18;border:1px solid #7898ff40;padding:4px 8px;border-radius:30px;font-size:10px;font-weight:800;letter-spacing:.08em}
-.field{display:grid;gap:6px;margin:13px 0}
-.field label{font-size:13px;font-weight:750;color:#d9e2f1}
-.field input,.field textarea,.field select{width:100%;border:1px solid #334563;background:#091222;color:white;border-radius:9px;padding:11px 12px;outline:none}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #7898ff20}
-.field textarea{min-height:110px;resize:vertical}
-.field small{color:var(--muted)}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+header{background:rgba(5,10,22,.94);border-bottom:1px solid #24314b;backdrop-filter:blur(14px);color:white;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.brand{font-size:21px;font-weight:850;display:flex;gap:10px;align-items:center}
+.logo{width:39px;height:39px;background:#7898ff;color:#071020;display:grid;place-items:center;border-radius:10px;font-size:23px}
+.brand small{display:block;font-size:10px;letter-spacing:2px;color:#cbd5e1}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a,nav button{background:transparent;color:#dce5f7;border:0;border-radius:8px;padding:8px 10px;text-decoration:none}
+nav a:hover,nav button:hover{background:#263653}
+main{max-width:1220px;margin:auto;padding:26px 17px 65px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(8,15,31,.97),rgba(17,31,59,.93)),repeating-radial-gradient(ellipse at 20% 80%,transparent 0 22px,#243c68 23px 24px,transparent 25px 43px);border:1px solid #2b3b5d;border-radius:22px;min-height:350px;padding:clamp(28px,5vw,68px);box-shadow:0 25px 80px #0007}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.25;background:repeating-radial-gradient(ellipse at 80% 95%,transparent 0 26px,#5873a8 27px 28px,transparent 29px 49px);mask-image:linear-gradient(transparent,#000)}
+.hero>*{position:relative;z-index:1}
+.hero h1{max-width:820px;font-size:clamp(38px,6vw,68px);letter-spacing:-2px;line-height:1.08;margin:10px 0}
+.hero p{font-size:clamp(16px,2vw,20px);color:#b9c5db;max-width:760px}
+.eyebrow{color:#8da9ff;font-size:11px;font-weight:850;letter-spacing:2px;text-transform:uppercase}
+section{margin-top:28px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h2{font-size:25px;margin:3px 0}
+h3{margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card,.panel{background:#101a2d;color:#edf3ff;border:1px solid #2a3954;border-radius:14px;padding:19px;box-shadow:0 8px 25px #0002}
+.card p,.muted,.small{color:#aab7ce}
+.btn{background:#273b65;color:#fff;border:1px solid #415985;border-radius:8px;padding:10px 14px;font-weight:750}
+.btn.gold{background:#547cf1;color:white;border-color:#547cf1}
+.btn.light{background:#17243d;color:#dce6fb;border:1px solid #344563}
+.btn.red{background:#351b2a;color:#ffb7c0}
+.btn.green{background:#15352d;color:#9aebc4}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
 .full{grid-column:1/-1}
-.check{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:13px;margin:12px 0}
-.check input{margin-top:4px}
-.notice{border:1px solid #725f2d;background:#e7b94312;color:#e8d9a8;padding:13px 15px;border-radius:10px;font-size:13px}
-.status{margin-top:12px;color:var(--green);font-size:13px;white-space:pre-wrap}
-.directory-tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-.directory-tools input,.directory-tools select{background:#091222;color:white;border:1px solid var(--line);border-radius:9px;padding:10px}
-.profile-card{display:flex;flex-direction:column;gap:8px}
-.skills{display:flex;flex-wrap:wrap;gap:6px}
-.skills span{font-size:11px;background:#1c2a44;padding:4px 8px;border-radius:20px;color:#c8d4e8}
+label{font-size:13px;font-weight:750;color:#d4def1}
+input,textarea,select{width:100%;border:1px solid #35445f;border-radius:8px;padding:10px;background:#0a1324;color:#edf3ff}
+textarea{min-height:100px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#73829d}
+.item{padding:13px;border:1px solid #2a3954;border-radius:10px;margin:9px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#101a2d}
+.pill{display:inline-block;padding:3px 9px;border-radius:20px;background:#1c2b46;color:#c9d7f1;font-size:11px;font-weight:800}
+.notice{padding:12px;background:#28233a;border:1px solid #4a4268;border-radius:9px;margin:12px 0;color:#d9d0ff;font-size:13px}
+.empty{padding:23px;text-align:center;border:1px dashed #34445f;border-radius:11px;color:#aab7ce}
 .hidden{display:none!important}
-.admin-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.admin-row:last-child{border:0}
-.footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px;margin-top:30px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e9efff;color:#101a2d;padding:12px 18px;border-radius:10px;box-shadow:0 8px 35px #0008;z-index:20;max-width:90%;font-weight:700}
+.small{font-size:12px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.tab{background:#101a2d;color:#dce6fb;border:1px solid #2c3b56;padding:8px 11px;border-radius:8px}
+.tab.active{background:#547cf1;border-color:#547cf1;color:white}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1a2a49;border:1px solid #405780;color:white;padding:12px 18px;border-radius:9px;z-index:20;max-width:92%}
+footer{text-align:center;color:#8d9bb4;padding:25px;font-size:12px}
+a{color:#9bb8ff}
+hr{border:0;border-top:1px solid #2a3954;margin:20px 0}
 @media(max-width:760px){
-.hero{grid-template-columns:1fr;padding-top:54px}
-.hero-art{min-height:190px}
-.hero-art strong{font-size:110px}
-.grid{grid-template-columns:1fr}
-.formgrid{grid-template-columns:1fr}
-.full{grid-column:auto}
-.nav{align-items:flex-start;padding:13px 0;flex-direction:column}
-.links{width:100%}
-.links a{padding:7px 9px}
-.section{padding-top:25px}
+ .grid{grid-template-columns:1fr}
+ .form{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .hero{min-height:0;padding:28px 22px}
+ .hero h1{letter-spacing:-1px}
+ header{position:sticky;top:0}
+ main{padding:18px 12px 50px}
 }
 </style>
 </head>
 <body>
-<header class="top">
-<div class="wrap nav">
-<div class="brand">Ro<span>Educate</span> Careers</div>
-<nav class="links">
-<a href="#directory">Browse CVs</a>
-<a href="#submit">Submit CV</a>
-<a href="#support">Support</a>
-<a href="#enquiry">Employment enquiries</a>
-<button id="adminToggle" type="button">Admin</button>
-</nav>
-</div>
+<header>
+ <div class="brand"><div class="logo">R</div><div>RoEducate<small>LEARN. DEVELOP. ACHIEVE.</small></div></div>
+ <nav>
+  <a href="/">Home</a>
+  <a href="/#coursesSection">Courses</a>
+  <a href="/#schoolsSection">Schools</a>
+  <a href="/#help">Help</a>
+  <a href="/careers.html">Careers</a>
+  <button id="signBtn" onclick="showLogin()">Sign in</button>
+  <button id="dashBtn" class="hidden" onclick="showWorkspace()">Dashboard</button>
+  <button id="outBtn" class="hidden" onclick="logout()">Sign out</button>
+ </nav>
 </header>
 
-<main class="wrap">
-<section class="hero">
-<div>
-<div class="eyebrow">Opportunities · Experience · Progress</div>
-<h1>Build your next<br><span style="color:var(--blue)">opportunity.</span></h1>
-<p>Discover professional profiles, share your experience and connect with the RoEducate careers team. You can browse and submit an application without creating an account.</p>
-<div class="actions">
-<a class="btn primary" href="#directory" style="text-decoration:none">Browse profiles</a>
-<a class="btn" href="#submit" style="text-decoration:none">Submit your CV</a>
-</div>
-</div>
-<div class="hero-art"><strong>R</strong><small>LEARN · DEVELOP · ACHIEVE</small></div>
-</section>
+<main>
+ <section class="hero" id="top">
+  <div class="eyebrow">RoEducate · Careers</div>
+  <h1>Build your future<br><span style="color:#7898ff">with RoEducate.</span></h1>
+  <p>Explore opportunities, share your experience and connect with the RoEducate team. Your next step starts here.</p>
+  <div class="actions">
+   <button class="btn gold" onclick="startApplication()">Submit your CV</button>
+   <button class="btn light" onclick="document.getElementById('opportunities').scrollIntoView({behavior:'smooth'})">Explore opportunities</button>
+  </div>
+ </section>
 
-<section class="section" id="directory">
-<div class="eyebrow">Talent directory</div>
-<h2>Browse public CV profiles</h2>
-<p class="muted">Only profiles approved for public display are shown. Private CV documents and contact details are never displayed here.</p>
-<div class="directory-tools">
-<input id="searchProfiles" placeholder="Search name, title or skills…" aria-label="Search profiles">
-<select id="regionFilter" aria-label="Filter by region"><option value="">All regions</option></select>
-</div>
-<div id="directoryList" class="grid"><div class="card muted">Loading approved profiles…</div></div>
-</section>
+ <section id="opportunities">
+  <div class="head"><div><div class="eyebrow">Your next step</div><h2>Careers at RoEducate</h2><p class="muted">Find out how you can get involved.</p></div></div>
+  <div class="grid">
+   <article class="card"><div class="eyebrow">01 · Opportunities</div><h3>Join the team</h3><p>Tell us about your interests and the kind of role you would like to be considered for.</p><button class="btn light" onclick="startApplication()">Apply now</button></article>
+   <article class="card"><div class="eyebrow">02 · Applications</div><h3>Submit your CV</h3><p>Send your CV and a short introduction. Your submission is private and reviewed by the RoEducate team.</p><button class="btn light" onclick="startApplication()">Submit CV</button></article>
+   <article class="card"><div class="eyebrow">03 · Support</div><h3>Need assistance?</h3><p>Contact the team or open a support ticket if you need help with an application.</p><button class="btn light" onclick="document.getElementById('supportSection').scrollIntoView({behavior:'smooth'})">Get support</button></article>
+  </div>
+ </section>
 
-<section class="section" id="submit">
-<div class="eyebrow">Your experience</div>
-<h2>Submit your CV</h2>
-<p class="muted">No account is needed. Your submission is private and reviewed by the RoEducate team before anything can appear publicly.</p>
-<div class="panel">
-<form id="cvForm">
-<div class="formgrid">
-<div class="field"><label for="displayName">Display name *</label><input id="displayName" maxlength="80" required></div>
-<div class="field"><label for="title">Professional title *</label><input id="title" maxlength="100" required placeholder="e.g. Teaching Assistant"></div>
-<div class="field"><label for="region">Region *</label><input id="region" maxlength="80" required placeholder="e.g. Greater Manchester"></div>
-<div class="field"><label for="skills">Skills (comma separated) *</label><input id="skills" maxlength="500" required placeholder="Communication, organisation…"></div>
-<div class="field full"><label for="summary">Profile summary *</label><textarea id="summary" maxlength="2500" required placeholder="Tell us about your experience and interests. Avoid including your home address or private contact details."></textarea></div>
-<div class="field full"><label for="experience">Experience and qualifications</label><textarea id="experience" maxlength="4000"></textarea></div>
-<div class="field full"><label for="cvFile">CV document (PDF only, maximum 5 MB) *</label><input id="cvFile" type="file" accept=".pdf,application/pdf" required><small>Your document is stored privately and can only be accessed by authorised RoEducate administrators.</small></div>
-</div>
-<label class="check"><input id="ageConfirm" type="checkbox"><span>I confirm that I am aged 18 or over. If this is not selected, my profile will remain private and cannot be included in the public directory.</span></label>
-<label class="check"><input id="publicConsent" type="checkbox"><span>I consent to the display of my name, professional title, region, skills and summary in the public RoEducate directory if I am confirmed as an adult and my profile is approved.</span></label>
-<label class="check"><input id="privacyAgree" type="checkbox" required><span>I understand that my CV and information will be reviewed privately by the RoEducate team. *</span></label>
-<button class="btn primary" id="cvSubmit" type="submit">Submit CV securely</button>
-<div id="cvStatus" class="status" role="status"></div>
-</form>
-</div>
-</section>
+ <section id="loginPanel" class="panel hidden">
+  <div class="head"><div><div class="eyebrow">RoEducate account</div><h2>Sign in</h2></div><button class="btn light" onclick="hideLogin()">Close</button></div>
+  <p class="muted">Use the same username and password as your main RoEducate account. To register, visit the <a href="/">main website</a>.</p>
+  <form class="form" onsubmit="login(event)">
+   <div class="field full"><label>Username</label><input id="loginUsername" autocomplete="username" required></div>
+   <div class="field full"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
+   <div class="field full actions"><button class="btn gold" id="loginSubmit">Sign in</button></div>
+  </form>
+  <p id="loginMessage" aria-live="polite"></p>
+ </section>
 
-<section class="section" id="support">
-<div class="eyebrow">We're here to help</div>
-<h2>Contact careers support</h2>
-<p class="muted">Send a message without signing in. Please do not include passwords or highly sensitive personal information.</p>
-<div class="panel">
-<form id="supportForm">
-<div class="formgrid">
-<div class="field"><label for="supportName">Your name *</label><input id="supportName" maxlength="80" required></div>
-<div class="field"><label for="supportEmail">Email address *</label><input id="supportEmail" type="email" maxlength="254" required></div>
-<div class="field full"><label for="supportSubject">Subject *</label><input id="supportSubject" maxlength="140" required></div>
-<div class="field full"><label for="supportMessage">Message *</label><textarea id="supportMessage" maxlength="3000" required></textarea></div>
-</div>
-<button class="btn primary" type="submit" id="supportSubmit">Send support request</button>
-<div id="supportStatus" class="status" role="status"></div>
-</form>
-</div>
-</section>
+ <section id="applicationSection" class="panel hidden">
+  <div class="head"><div><div class="eyebrow">Careers application</div><h2>Submit your CV</h2></div><button class="btn light" onclick="closeForms()">Close</button></div>
+  <div id="applicationSignIn" class="notice hidden">Please sign in with your RoEducate account before submitting your CV.</div>
+  <form id="applicationForm" class="form" onsubmit="submitApplication(event)">
+   <div class="field"><label>Full name</label><input id="appName" maxlength="100" required></div>
+   <div class="field"><label>RoEducate username</label><input id="appUsername" maxlength="24" required></div>
+   <div class="field"><label>Discord username (optional)</label><input id="appDiscord" maxlength="50"></div>
+   <div class="field"><label>Role or area of interest</label><input id="appRole" maxlength="100" placeholder="e.g. Education, support, development" required></div>
+   <div class="field full"><label>Relevant experience (optional)</label><textarea id="appExperience" maxlength="3000" placeholder="Tell us about any relevant experience."></textarea></div>
+   <div class="field full"><label>About you</label><textarea id="appAbout" maxlength="3000" placeholder="Tell us why you are interested in joining RoEducate." required></textarea></div>
+   <div class="field full"><label>CV file (PDF only, maximum 5 MB)</label><input id="appCV" type="file" accept="application/pdf,.pdf" required></div>
+   <div class="field full"><div class="notice">Your CV is stored privately and can only be accessed by you and authorised RoEducate administrators. It will not appear in a public directory.</div></div>
+   <div class="field full"><button class="btn gold" id="applicationSubmit">Send application</button></div>
+  </form>
+  <p id="applicationMessage" aria-live="polite"></p>
+ </section>
 
-<section class="section" id="enquiry">
-<div class="eyebrow">Work with RoEducate</div>
-<h2>Employment enquiries</h2>
-<p class="muted">Ask about opportunities, partnerships or recruitment. This form does not guarantee a vacancy or offer of employment.</p>
-<div class="panel">
-<form id="enquiryForm">
-<div class="formgrid">
-<div class="field"><label for="enquiryName">Your name *</label><input id="enquiryName" maxlength="80" required></div>
-<div class="field"><label for="enquiryEmail">Email address *</label><input id="enquiryEmail" type="email" maxlength="254" required></div>
-<div class="field full"><label for="enquiryType">Enquiry type *</label><select id="enquiryType"><option>Employment opportunity</option><option>Recruitment partnership</option><option>General careers enquiry</option></select></div>
-<div class="field full"><label for="enquiryMessage">Message *</label><textarea id="enquiryMessage" maxlength="2500" required></textarea></div>
-</div>
-<button class="btn primary" id="enquirySubmit" type="submit">Send enquiry</button>
-<div id="enquiryStatus" class="status" role="status"></div>
-</form>
-</div>
-</section>
+ <section id="supportSection" class="panel">
+  <div class="eyebrow">We're here to help</div><h2>Careers support</h2>
+  <p class="muted">Send the team a support request about your application or a careers-related question.</p>
+  <div id="supportSignIn" class="notice hidden">Sign in to submit a support ticket.</div>
+  <form class="form" onsubmit="submitTicket(event)">
+   <div class="field full"><label>Subject</label><input id="ticketSubject" maxlength="150" required></div>
+   <div class="field full"><label>Message</label><textarea id="ticketMessage" maxlength="4000" required></textarea></div>
+   <div class="field full"><button class="btn gold">Submit support ticket</button></div>
+  </form>
+  <div id="myTickets"></div>
+ </section>
 
-<section class="section hidden" id="adminPanel">
-<div class="eyebrow">Restricted access</div>
-<h2>Careers administration</h2>
-<div id="adminGate" class="panel">
-<p>To manage careers submissions, first sign in to the main RoEducate website in this browser using your administrator account, then return here.</p>
-<button class="btn" id="refreshAdmin" type="button">Check admin access</button>
-<div id="adminStatus" class="status"></div>
-</div>
-<div id="adminContent" class="hidden">
-<div class="directory-tools">
-<button class="btn" id="refreshSubmissions">Refresh submissions</button>
-<button class="btn" id="showPending">Pending CVs</button>
-<button class="btn" id="showTickets">Support tickets</button>
-<button class="btn" id="showEnquiries">Employment enquiries</button>
-</div>
-<div id="adminRows" class="panel">Choose a section above.</div>
-</div>
-</section>
+ <section id="enquirySection" class="panel">
+  <div class="eyebrow">Contact RoEducate</div><h2>General enquiries</h2>
+  <p class="muted">Have a question about careers or working with RoEducate? Send an enquiry.</p>
+  <div id="enquirySignIn" class="notice hidden">Sign in to send an enquiry.</div>
+  <form class="form" onsubmit="submitEnquiry(event)">
+   <div class="field"><label>Your name</label><input id="enquiryName" maxlength="100" required></div>
+   <div class="field"><label>Discord username (optional)</label><input id="enquiryDiscord" maxlength="50"></div>
+   <div class="field full"><label>Subject</label><input id="enquirySubject" maxlength="150" required></div>
+   <div class="field full"><label>Message</label><textarea id="enquiryMessage" maxlength="4000" required></textarea></div>
+   <div class="field full"><button class="btn gold">Send enquiry</button></div>
+  </form>
+ </section>
+
+ <section id="workspace" class="hidden">
+  <div class="head"><div><div class="eyebrow">RoEducate workspace</div><h2 id="workspaceWelcome">Careers dashboard</h2><p class="muted" id="workspaceRole"></p></div></div>
+  <div id="workspaceTabs" class="tabs"></div>
+  <div id="workspaceContent"></div>
+ </section>
 </main>
 
-<footer class="footer">
-<div class="wrap">RoEducate Careers · Learn. Develop. Achieve. <span style="float:right">© <span id="year"></span> RoEducate</span></div>
-</footer>
-<div id="toast" class="toast hidden"></div>
+<footer>RoEducate · Learn. Develop. Achieve. · Careers</footer>
+<div id="toast" class="hidden"></div>
 
 <script>
 const SUPABASE_URL='https://wpknmlqumrtdtgprjdgu.supabase.co';
 const SUPABASE_KEY='sb_publishable_nXZRhJ1bN1oRYwU9wRyx7Q_hrh-vyZ3';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let approvedProfiles=[],adminUser=null,adminSection='profiles';
-$('year').textContent=new Date().getFullYear();
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const emailFor=u=>u.trim().toLowerCase()+'@accounts.roeducate.invalid';
+let user=null,profile=null,adminTab='applications';
 
-function toast(s){
-$('toast').textContent=s;
-$('toast').classList.remove('hidden');
-setTimeout(()=>$('toast').classList.add('hidden'),3500);
+function notify(message){
+ $('toast').textContent=message;
+ $('toast').classList.remove('hidden');
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),3500);
 }
-function status(id,msg){$(id).textContent=msg}
-function cleanList(s){return s.split(',').map(x=>x.trim()).filter(Boolean).slice(0,20)}
-
-async function loadDirectory(){
-const box=$('directoryList');
-box.innerHTML='<div class="card muted">Loading approved profiles…</div>';
-const {data,error}=await db.from('career_public_profiles').select('id,display_name,professional_title,region,skills,summary').order('created_at',{ascending:false}).limit(100);
-if(error){box.innerHTML='<div class="card muted">The directory is temporarily unavailable. Please try again later.</div>';return}
-approvedProfiles=data||[];
-const regions=[...new Set(approvedProfiles.map(x=>x.region).filter(Boolean))].sort();
-$('regionFilter').innerHTML='<option value="">All regions</option>'+regions.map(x=>`<option>${esc(x)}</option>`).join('');
-renderDirectory();
+function pill(value){return `<span class="pill">${safe(value)}</span>`}
+function updateHeader(){
+ $('signBtn').classList.toggle('hidden',!!user);
+ $('dashBtn').classList.toggle('hidden',!user);
+ $('outBtn').classList.toggle('hidden',!user);
+ $('applicationSignIn').classList.toggle('hidden',!!user);
+ $('supportSignIn').classList.toggle('hidden',!!user);
+ $('enquirySignIn').classList.toggle('hidden',!!user);
 }
-
-function renderDirectory(){
-const q=$('searchProfiles').value.trim().toLowerCase(),r=$('regionFilter').value;
-const rows=approvedProfiles.filter(p=>(!r||p.region===r)&&[p.display_name,p.professional_title,p.region,p.summary,...(p.skills||[])].join(' ').toLowerCase().includes(q));
-$('directoryList').innerHTML=rows.length?rows.map(p=>`<article class="card profile-card"><span class="tag">${esc(p.region||'Region not specified')}</span><h3>${esc(p.display_name)}</h3><b>${esc(p.professional_title)}</b><p class="muted">${esc(p.summary)}</p><div class="skills">${(p.skills||[]).map(s=>`<span>${esc(s)}</span>`).join('')}</div></article>`).join(''):'<div class="card muted">No matching approved profiles were found.</div>';
+function showLogin(){
+ $('loginPanel').classList.remove('hidden');
+ $('loginMessage').textContent='';
+ $('loginPanel').scrollIntoView({behavior:'smooth'});
 }
-
-$('searchProfiles').addEventListener('input',renderDirectory);
-$('regionFilter').addEventListener('change',renderDirectory);
-
-$('cvForm').addEventListener('submit',async e=>{
-e.preventDefault();
-const btn=$('cvSubmit');
-btn.disabled=true;
-status('cvStatus','Submitting securely…');
-try{
-const file=$('cvFile').files[0];
-if(!file||file.type!=='application/pdf'||!file.name.toLowerCase().endsWith('.pdf'))throw Error('Please choose a PDF CV.');
-if(file.size>5*1024*1024)throw Error('Your PDF must be 5 MB or smaller.');
-const id=crypto.randomUUID(),path=`${id}/${id}.pdf`;
-const up=await db.storage.from('career-cvs').upload(path,file,{contentType:'application/pdf',upsert:false});
-if(up.error)throw up.error;
-const payload={id,display_name:$('displayName').value.trim(),professional_title:$('title').value.trim(),region:$('region').value.trim(),skills:cleanList($('skills').value),summary:$('summary').value.trim(),experience:$('experience').value.trim(),cv_path:path,age_18_confirmed:$('ageConfirm').checked,public_consent:$('publicConsent').checked,status:'pending'};
-const ins=await db.from('careers_profiles').insert(payload);
-if(ins.error){await db.storage.from('career-cvs').remove([path]);throw ins.error}
-e.target.reset();
-status('cvStatus','Your CV has been submitted for private review. Your reference is '+id+'. Keep this reference for your records.');
-toast('CV submitted.');
-}catch(err){status('cvStatus','Could not submit your CV: '+err.message)}
-finally{btn.disabled=false}
+function hideLogin(){$('loginPanel').classList.add('hidden')}
+function closeForms(){
+ $('applicationSection').classList.add('hidden');
+}
+function startApplication(){
+ if(!user){showLogin();notify('Sign in before submitting your CV.');return}
+ $('applicationSection').classList.remove('hidden');
+ $('appUsername').value=profile?.username||'';
+ $('applicationSection').scrollIntoView({behavior:'smooth'});
+}
+async function getProfile(){
+ const {data,error}=await db.from('profiles').select('id,username,discord_username,role,is_active').eq('id',user.id).maybeSingle();
+ if(error)throw error;
+ if(!data)throw Error('Your RoEducate profile could not be found.');
+ if(data.is_active===false){await db.auth.signOut();throw Error('This account has been deactivated.')}
+ profile=data;
+}
+async function login(e){
+ e.preventDefault();
+ $('loginSubmit').disabled=true;
+ $('loginMessage').textContent='Signing in…';
+ try{
+  const username=$('loginUsername').value.trim();
+  const password=$('loginPassword').value;
+  const {data,error}=await db.auth.signInWithPassword({email:emailFor(username),password});
+  if(error)throw error;
+  user=data.user;
+  await getProfile();
+  updateHeader();
+  hideLogin();
+  notify('Welcome back, '+profile.username+'.');
+  if(isAdmin())showWorkspace();
+  else $('applicationSection').scrollIntoView({behavior:'smooth'});
+ }catch(err){
+  $('loginMessage').textContent=err.message;
+  $('loginMessage').style.color='#e16c7a';
+ }finally{$('loginSubmit').disabled=false}
+}
+function isAdmin(){return profile?.role==='admin'}
+async function logout(){
+ await db.auth.signOut();
+ user=null;profile=null;
+ updateHeader();
+ $('workspace').classList.add('hidden');
+ notify('Signed out.');
+}
+async function restoreSession(){
+ const {data}=await db.auth.getSession();
+ user=data.session?.user||null;
+ if(user){try{await getProfile()}catch(e){user=null;profile=null;notify(e.message)}}
+ updateHeader();
+}
+db.auth.onAuthStateChange((event,session)=>{
+ user=session?.user||null;
+ profile=null;
+ updateHeader();
+ if(!user)$('workspace').classList.add('hidden');
+ else setTimeout(async()=>{
+  try{await getProfile();updateHeader()}catch(e){notify(e.message)}
+ },0);
 });
 
-$('supportForm').addEventListener('submit',async e=>{
-e.preventDefault();
-const b=$('supportSubmit');
-b.disabled=true;
-status('supportStatus','Sending…');
-try{
-const {data,error}=await db.from('careers_support_tickets').insert({name:$('supportName').value.trim(),email:$('supportEmail').value.trim(),subject:$('supportSubject').value.trim(),message:$('supportMessage').value.trim(),status:'open'}).select('ticket_ref').single();
-if(error)throw error;
-e.target.reset();
-status('supportStatus','Your request has been sent. Reference: '+data.ticket_ref+'. Keep this reference if you contact us again.');
-toast('Support request sent.');
-}catch(err){status('supportStatus','Could not send your request: '+err.message)}
-finally{b.disabled=false}
-});
-
-$('enquiryForm').addEventListener('submit',async e=>{
-e.preventDefault();
-const b=$('enquirySubmit');
-b.disabled=true;
-status('enquiryStatus','Sending…');
-try{
-const {error}=await db.from('career_enquiries').insert({name:$('enquiryName').value.trim(),email:$('enquiryEmail').value.trim(),enquiry_type:$('enquiryType').value,message:$('enquiryMessage').value.trim()});
-if(error)throw error;
-e.target.reset();
-status('enquiryStatus','Thank you. Your enquiry has been received by the RoEducate team.');
-toast('Enquiry sent.');
-}catch(err){status('enquiryStatus','Could not send your enquiry: '+err.message)}
-finally{b.disabled=false}
-});
-
-$('adminToggle').onclick=()=>{
-$('adminPanel').classList.toggle('hidden');
-$('adminPanel').scrollIntoView({behavior:'smooth'});
-};
-
-async function checkAdmin(){
-status('adminStatus','Checking your existing RoEducate session…');
-try{
-const {data:{user},error}=await db.auth.getUser();
-if(error)throw error;
-if(!user)throw Error('No active session found. Sign in on the main RoEducate website first.');
-const {data:profile,error:pErr}=await db.from('profiles').select('id,username,role,is_active').eq('id',user.id).maybeSingle();
-if(pErr)throw pErr;
-if(!profile||profile.role!=='admin'||profile.is_active===false)throw Error('This session does not have active administrator access.');
-adminUser=user;
-$('adminGate').classList.add('hidden');
-$('adminContent').classList.remove('hidden');
-status('adminStatus','Administrator access confirmed.');
-await loadAdminSection('profiles');
-}catch(err){
-adminUser=null;
-$('adminGate').classList.remove('hidden');
-$('adminContent').classList.add('hidden');
-status('adminStatus',err.message);
+async function submitApplication(e){
+ e.preventDefault();
+ if(!user){showLogin();return}
+ const file=$('appCV').files[0];
+ if(!file||file.type!=='application/pdf'||!file.name.toLowerCase().endsWith('.pdf')){
+  notify('Please choose a PDF CV.');return;
+ }
+ if(file.size>5*1024*1024){notify('Your CV must be 5 MB or smaller.');return}
+ $('applicationSubmit').disabled=true;
+ let path=null;
+ try{
+  path=user.id+'/'+crypto.randomUUID()+'.pdf';
+  const {error:uploadError}=await db.storage.from('career-cvs').upload(path,file,{contentType:'application/pdf',upsert:false});
+  if(uploadError)throw uploadError;
+  const record={
+   user_id:user.id,
+   full_name:$('appName').value.trim(),
+   username:$('appUsername').value.trim(),
+   discord_username:$('appDiscord').value.trim()||null,
+   role_interest:$('appRole').value.trim(),
+   experience:$('appExperience').value.trim()||null,
+   about:$('appAbout').value.trim(),
+   cv_path:path
+  };
+  const {error}=await db.from('careers_profiles').insert(record);
+  if(error)throw error;
+  $('applicationForm').reset();
+  $('appUsername').value=profile?.username||'';
+  $('applicationMessage').textContent='Your CV has been submitted successfully. It is awaiting review.';
+  notify('CV application submitted.');
+  closeForms();
+ }catch(err){
+  if(path)await db.storage.from('career-cvs').remove([path]);
+  $('applicationMessage').textContent=err.message;
+  notify('Could not submit application: '+err.message);
+ }finally{$('applicationSubmit').disabled=false}
 }
+async function submitTicket(e){
+ e.preventDefault();
+ if(!user){showLogin();return}
+ const {error}=await db.from('careers_support_tickets').insert({
+  user_id:user.id,
+  subject:$('ticketSubject').value.trim(),
+  message:$('ticketMessage').value.trim()
+ });
+ if(error){notify(error.message);return}
+ e.target.reset();notify('Support ticket submitted.');loadMyTickets();
 }
-
-async function loadAdminSection(section){
-adminSection=section;
-const box=$('adminRows');
-box.innerHTML='Loading…';
-if(!adminUser){await checkAdmin();return}
-try{
-if(section==='profiles'){
-const {data,error}=await db.from('careers_profiles').select('*').order('created_at',{ascending:false}).limit(100);
-if(error)throw error;
-box.innerHTML=(data||[]).length?(data||[]).map(p=>`<div class="admin-row"><div><b>${esc(p.display_name)}</b><br><span class="muted">${esc(p.professional_title)} · ${esc(p.region)} · ${esc(p.status)}</span><br><small>${p.age_18_confirmed?'18+ confirmed by applicant':'Age not confirmed'} · ${p.public_consent?'Public consent given':'No public consent'}</small></div><div><button class="btn" onclick="reviewProfile('${p.id}','approved')">Approve</button> <button class="btn danger" onclick="reviewProfile('${p.id}','rejected')">Reject</button> <button class="btn" onclick="downloadCv('${p.id}')">CV</button></div></div>`).join(''):'No CV submissions yet.';
-}else if(section==='tickets'){
-const {data,error}=await db.from('careers_support_tickets').select('*').order('created_at',{ascending:false}).limit(100);
-if(error)throw error;
-box.innerHTML=(data||[]).map(t=>`<div class="admin-row"><div><b>${esc(t.subject)}</b><br>${esc(t.name)} · ${esc(t.email)}<br><small>${esc(t.ticket_ref)} · ${esc(t.status)}</small><p>${esc(t.message)}</p></div><button class="btn" onclick="closeTicket('${t.id}')">Close</button></div>`).join('')||'No support tickets yet.';
-}else{
-const {data,error}=await db.from('career_enquiries').select('*').order('created_at',{ascending:false}).limit(100);
-if(error)throw error;
-box.innerHTML=(data||[]).map(x=>`<div class="admin-row"><div><b>${esc(x.enquiry_type)}</b><br>${esc(x.name)} · ${esc(x.email)}<p>${esc(x.message)}</p></div><span class="muted">${new Date(x.created_at).toLocaleDateString()}</span></div>`).join('')||'No employment enquiries yet.';
+async function submitEnquiry(e){
+ e.preventDefault();
+ if(!user){showLogin();return}
+ const {error}=await db.from('career_enquiries').insert({
+  user_id:user.id,
+  name:$('enquiryName').value.trim(),
+  discord_username:$('enquiryDiscord').value.trim()||null,
+  subject:$('enquirySubject').value.trim(),
+  message:$('enquiryMessage').value.trim()
+ });
+ if(error){notify(error.message);return}
+ e.target.reset();notify('Enquiry sent successfully.');
 }
-}catch(err){box.textContent='Could not load this section: '+err.message}
+async function loadMyTickets(){
+ if(!user)return;
+ const {data,error}=await db.from('careers_support_tickets').select('id,subject,status,created_at').eq('user_id',user.id).order('created_at',{ascending:false});
+ if(error){$('myTickets').innerHTML=`<p class="small">${safe(error.message)}</p>`;return}
+ $('myTickets').innerHTML='<h3>Your support tickets</h3>'+(data?.length?data.map(t=>`<div class="item"><span><b>${safe(t.subject)}</b><br><span class="small">${new Date(t.created_at).toLocaleString()}</span></span>${pill(t.status)}</div>`).join(''):'<p class="muted">You have no support tickets yet.</p>');
 }
-
-window.reviewProfile=async(id,next)=>{
-if(!adminUser)return;
-const {error}=await db.from('careers_profiles').update({status:next,approved_at:next==='approved'?new Date().toISOString():null}).eq('id',id);
-if(error)toast(error.message);
-else{toast('CV status updated.');loadAdminSection('profiles')}
-};
-
-window.closeTicket=async id=>{
-const {error}=await db.from('careers_support_tickets').update({status:'closed'}).eq('id',id);
-if(error)toast(error.message);
-else loadAdminSection('tickets');
-};
-
-window.downloadCv=async id=>{
-const {data,error}=await db.from('careers_profiles').select('cv_path').eq('id',id).single();
-if(error){toast(error.message);return}
-const signed=await db.storage.from('career-cvs').createSignedUrl(data.cv_path,60);
-if(signed.error){toast(signed.error.message);return}
-window.open(signed.data.signedUrl,'_blank','noopener');
-};
-
-$('refreshAdmin').onclick=checkAdmin;
-$('refreshSubmissions').onclick=()=>loadAdminSection(adminSection);
-$('showPending').onclick=()=>loadAdminSection('profiles');
-$('showTickets').onclick=()=>loadAdminSection('tickets');
-$('showEnquiries').onclick=()=>loadAdminSection('enquiries');
-
-loadDirectory();
-db.auth.onAuthStateChange(()=>{adminUser=null});
+function showWorkspace(){
+ if(!user){showLogin();return}
+ if(!isAdmin()){notify('The administrator workspace is only available to administrators.');return}
+ $('workspace').classList.remove('hidden');
+ $('workspaceWelcome').textContent='Welcome, '+profile.username;
+ $('workspaceRole').textContent='Administrator · Careers management';
+ $('workspace').scrollIntoView({behavior:'smooth'});
+ adminTab='applications';
+ renderAdminTabs();
+ loadAdminTab();
+}
+function renderAdminTabs(){
+ const tabs=[['applications','CV applications'],['tickets','Support tickets'],['enquiries','Enquiries']];
+ $('workspaceTabs').innerHTML=tabs.map(([id,label])=>`<button class="tab ${adminTab===id?'active':''}" onclick="changeAdminTab('${id}')">${label}</button>`).join('');
+}
+function changeAdminTab(tab){
+ adminTab=tab;renderAdminTabs();loadAdminTab();
+}
+async function loadAdminTab(){
+ if(!isAdmin())return;
+ const box=$('workspaceContent');
+ box.innerHTML='<div class="empty">Loading…</div>';
+ try{
+  if(adminTab==='applications')await adminApplications(box);
+  if(adminTab==='tickets')await adminTickets(box);
+  if(adminTab==='enquiries')await adminEnquiries(box);
+ }catch(e){box.innerHTML=`<div class="empty">${safe(e.message)}</div>`}
+}
+async function adminApplications(box){
+ const {data,error}=await db.from('careers_profiles').select('*').order('created_at',{ascending:false});
+ if(error)throw error;
+ box.innerHTML='<div class="head"><div><div class="eyebrow">Applications</div><h2>CV submissions</h2></div></div>';
+ if(!data?.length){box.innerHTML+='<div class="empty">There are no CV applications yet.</div>';return}
+ box.innerHTML+=data.map(a=>`
+ <article class="card" style="margin:10px 0">
+  <div class="head"><div><h3>${safe(a.full_name)}</h3><span class="small">@${safe(a.username)} · ${safe(a.discord_username||'No Discord supplied')}</span></div>${pill(a.status)}</div>
+  <p><b>Interested in:</b> ${safe(a.role_interest)}</p>
+  <p><b>Experience:</b><br>${safe(a.experience||'Not supplied')}</p>
+  <p><b>About:</b><br>${safe(a.about)}</p>
+  <p class="small">Submitted ${new Date(a.created_at).toLocaleString()}</p>
+  <div class="actions">
+   <button class="btn light" onclick="downloadCV('${a.id}')">View CV</button>
+   <button class="btn green" onclick="reviewCV('${a.id}','approved')">Approve</button>
+   <button class="btn red" onclick="reviewCV('${a.id}','rejected')">Reject</button>
+  </div>
+ </article>`).join('');
+}
+async function downloadCV(id){
+ const {data,error}=await db.from('careers_profiles').select('cv_path').eq('id',id).single();
+ if(error){notify(error.message);return}
+ const {data:link,error:linkError}=await db.storage.from('career-cvs').createSignedUrl(data.cv_path,300);
+ if(linkError){notify(linkError.message);return}
+ window.open(link.signedUrl,'_blank','noopener');
+}
+async function reviewCV(id,status){
+ const {error}=await db.from('careers_profiles').update({status}).eq('id',id);
+ if(error){notify(error.message);return}
+ notify('Application updated.');loadAdminTab();
+}
+async function adminTickets(box){
+ const {data,error}=await db.from('careers_support_tickets').select('*').order('created_at',{ascending:false});
+ if(error)throw error;
+ box.innerHTML='<div class="head"><div><div class="eyebrow">Support</div><h2>Support tickets</h2></div></div>';
+ if(!data?.length){box.innerHTML+='<div class="empty">No support tickets.</div>';return}
+ box.innerHTML+=data.map(t=>`
+ <article class="card" style="margin:10px 0">
+  <div class="head"><h3>${safe(t.subject)}</h3>${pill(t.status)}</div>
+  <p>${safe(t.message)}</p>
+  <p class="small">User ID: ${safe(t.user_id)} · ${new Date(t.created_at).toLocaleString()}</p>
+  <button class="btn ${t.status==='open'?'red':'green'}" onclick="setTicketStatus('${t.id}','${t.status==='open'?'closed':'open'}')">${t.status==='open'?'Close ticket':'Reopen ticket'}</button>
+ </article>`).join('');
+}
+async function setTicketStatus(id,status){
+ const {error}=await db.from('careers_support_tickets').update({status}).eq('id',id);
+ if(error){notify(error.message);return}
+ notify('Ticket updated.');loadAdminTab();
+}
+async function adminEnquiries(box){
+ const {data,error}=await db.from('career_enquiries').select('*').order('created_at',{ascending:false});
+ if(error)throw error;
+ box.innerHTML='<div class="head"><div><div class="eyebrow">Contact</div><h2>General enquiries</h2></div></div>';
+ if(!data?.length){box.innerHTML+='<div class="empty">No enquiries have been received.</div>';return}
+ box.innerHTML+=data.map(a=>`
+ <article class="card" style="margin:10px 0">
+  <div class="head"><h3>${safe(a.subject)}</h3>${pill(a.status)}</div>
+  <p><b>${safe(a.name)}</b> · ${safe(a.discord_username||'No Discord supplied')}</p>
+  <p>${safe(a.message)}</p>
+  <p class="small">User ID: ${safe(a.user_id)} · ${new Date(a.created_at).toLocaleString()}</p>
+  <button class="btn light" onclick="markEnquiry('${a.id}','${a.status==='new'?'reviewed':'new'}')">${a.status==='new'?'Mark reviewed':'Mark new'}</button>
+ </article>`).join('');
+}
+async function markEnquiry(id,status){
+ const {error}=await db.from('career_enquiries').update({status}).eq('id',id);
+ if(error){notify(error.message);return}
+ notify('Enquiry updated.');loadAdminTab();
+}
+async function init(){
+ try{
+  await restoreSession();
+  if(user)await loadMyTickets();
+ }catch(e){notify(e.message)}
+}
+init();
 </script>
 </body>
 </html>
